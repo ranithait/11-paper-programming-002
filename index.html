@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="si-en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ක්‍රමලේඛන මූලිකාංග: සම්පූර්ණ ආවර්ජනය (Programming Fundamentals: Full Activity)</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;700&display=swap');
+        
+        /* --- Blue Matrix Theme & Red Text Styles --- */
+        body {
+            /* Blue Matrix Background Effect */
+            background-color: #000000;
+            background-image: radial-gradient(#00004d, #000000); /* Dark Blue gradient */
+            font-family: 'Noto Sans Sinhala', sans-serif;
+            margin: 0;
+            padding: 20px;
+            color: #ff6347; /* Tomato Red text (main content) */
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 900px;
+            margin: auto;
+            /* Slightly transparent dark container */
+            background: rgba(0, 0, 0, 0.85);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 0 20px rgba(0, 191, 255, 0.5); /* Glowing Blue shadow */
+        }
+        h1, h2, h3 {
+            color: #4169e1; /* Royal Blue headers */
+            border-bottom: 2px solid #00004d;
+            padding-bottom: 10px;
+            margin-top: 30px;
+        }
+        .section-header {
+            background-color: #000033; /* Dark Blue background */
+            color: #4169e1; /* Royal Blue text */
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .bilingual-control {
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .bilingual-btn {
+            background-color: #ff9800;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            font-weight: bold;
+        }
+        .bilingual-btn:hover {
+            background-color: #e65100;
+        }
+        
+        /* --- Question & Input Styles --- */
+        .mcq-question, .sq-question {
+            transition: opacity 1s ease-in-out;
+            background-color: #0d0d1a; /* Very dark blue background */
+            border: 1px solid #00004d;
+            padding: 20px;
+            margin-bottom: 25px;
+            border-radius: 8px;
+        }
+        .mcq-text, .sq-text {
+            color: #ff6347; /* Tomato Red question text */
+        }
+        .mcq-options label {
+            color: #ff6347;
+            border: 1px solid #00004d;
+            display: block; /* Make options take full width */
+            padding: 8px 15px;
+            margin-top: 5px;
+            border-radius: 4px;
+        }
+        .mcq-options label:hover {
+            background-color: #1a1a33;
+        }
+        .feedback {
+            color: #fff;
+        }
+        .correct {
+            background-color: #00004d; /* Dark Blue background */
+            color: #ff6347; /* Red text for correctness indicator */
+            padding: 10px;
+            margin-top: 10px;
+            border-radius: 4px;
+        }
+        .incorrect {
+            background-color: #4d0000;
+            color: #ff0000;
+            padding: 10px;
+            margin-top: 10px;
+            border-radius: 4px;
+        }
+        .explanation {
+            color: #4169e1; /* Royal Blue for explanation text */
+            border-top: 1px dashed #00004d;
+            padding-top: 10px;
+            margin-top: 10px;
+        }
+        
+        /* --- ENLARGED SQ TEXTAREA --- */
+        textarea {
+            background-color: #000000;
+            color: #ff6347; /* Red text in textbox */
+            border: 1px solid #4169e1; /* Blue border */
+            width: 100%; /* Full width */
+            min-height: 200px; /* ENLARGED HEIGHT */
+            padding: 10px;
+            margin-top: 5px;
+            box-sizing: border-box;
+            border-radius: 4px;
+        }
+        
+        .guidance-btn {
+            background-color: #4169e1; /* Blue button */
+            color: white;
+            padding: 8px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: background-color 0.3s;
+        }
+        .guidance-btn:hover {
+            background-color: #1e90ff; /* Dodger Blue on hover */
+        }
+        .guidance-text {
+            border: 2px dashed #4169e1; /* Blue dashed border */
+            background-color: #0d0d1a;
+            color: #ff6347; /* Red guidance text */
+            padding: 15px;
+            margin-top: 10px;
+            border-radius: 5px;
+            display: none;
+        }
+        
+        /* Language Toggle Classes (Crucial for full UI translation) */
+        .english-text {
+            /* This class is used for the English text *inside* the question structure */
+            color: #1e90ff; /* Dodger Blue for English text contrast */
+        }
+        /* Initial state is set in JS: Sinhala visible, English hidden */
+        .english-ui {
+            display: none; 
+        }
+        .sinhala-ui {
+            display: inline;
+        }
+
+        /* --- Control Button Styles --- */
+        .control-buttons {
+            text-align: center; 
+            margin: 20px 0;
+        }
+        .control-buttons button {
+            background-color: #4169e1; /* Blue for contrast */
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+            transition: background-color 0.3s;
+            font-weight: bold;
+        }
+        .control-buttons button.reset {
+            background-color: #e53935; /* Red for reset */
+        }
+        .control-buttons button:hover {
+            background-color: #1e90ff;
+        }
+        .control-buttons button.reset:hover {
+            background-color: #c62828;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>
+            <span class="sinhala-ui">ක්‍රමලේඛන මූලිකාංග: සම්පූර්ණ ආවර්ජනය</span>
+            <span class="english-ui">Programming Fundamentals: Complete Practice Activity</span>
+        </h1>
+        <p>
+            <span class="sinhala-ui">ක්‍රමලේඛන මූලිකාංග: සම්පූර්ණ ආවර්ජනය (සිංහල-ඉංග්‍රීසි ද්විභාෂා මාදිලිය)</span>
+            <span class="english-ui">Programming Fundamentals: Full Practice Activity (Sinhala-English Bilingual Mode)</span>
+        </p>
+        
+        <div style="margin-bottom: 20px;">
+            <label for="studentName">
+                <span class="sinhala-ui">ඔබේ නම</span>
+                <span class="english-ui">Your Name</span>:
+            </label>
+            <input type="text" id="studentName" 
+                   data-sinhala-placeholder="නම මෙහි ටයිප් කරන්න" 
+                   data-english-placeholder="Type name here"
+                   placeholder="නම මෙහි ටයිප් කරන්න" 
+                   style="padding: 8px; border-radius: 5px; border: 1px solid #4169e1; background-color: #000; color: #ff6347; width: 50%;">
+        </div>
+        
+        <div class="bilingual-control">
+            <button class="bilingual-btn" onclick="toggleBilingualMode(this)"
+                    data-sinhala-show="ඉංග්‍රීසි පෙන්වන්න"
+                    data-english-show="Show Sinhala"
+                    data-sinhala-hide="ඉංග්‍රීසි සඟවන්න"
+                    data-english-hide="Hide English">
+                ඉංග්‍රීසි සඟවන්න (Hide English) 
+            </button>
+        </div>
+        <p>
+            <span class="sinhala-ui">මෙම පුහුණු කටයුත්තෙහි සම්පූර්ණ බහුවරණ ප්‍රශ්න 100ක් සහ ව්‍යුහගත ප්‍රශ්න 30ක් (මුළු කොටස් 130ක්) අඩංගු වේ. ප්‍රශ්න දැන් ක්ෂණිකව දිස් වනු ඇත.<br></span>
+            <span class="english-ui">This activity contains 100 Multiple Choice Questions and 30 Structured Questions (a total of 130 parts). Questions will now appear instantly.<br></span>
+        </p>
+    </header>
+
+    <hr>
+    
+    <div class="control-buttons">
+        <button class="check" onclick="checkActivity()"
+                data-sinhala="පිළිතුරු පරීක්ෂා කරන්න"
+                data-english="Check Answers">
+            පිළිතුරු පරීක්ෂා කරන්න (Check Answers)
+        </button>
+        <button class="reset" onclick="resetActivity()"
+                data-sinhala="මුල සිට ආරම්භ කරන්න"
+                data-english="Reset Activity">
+            මුල සිට ආරම්භ කරන්න (Reset Activity)
+        </button>
+    </div>
+
+    <div id="mcq-section">
+        <h2 class="section-header">
+            <span class="sinhala-ui">කොටස I: බහුවරණ තේරීම් ප්‍රශ්න 100 (MCQs)</span>
+            <span class="english-ui">SECTION I: 100 Multiple Choice Questions (MCQs)</span>
+        </h2>
+        <p>
+            <span class="sinhala-ui">නිවැරදි පිළිතුර තෝරන්න. ඔබට ක්ෂණික ප්‍රතිචාරයක් (Feedback) ලැබෙනු ඇත.</span>
+            <span class="english-ui">Select the correct answer. You will receive immediate feedback.</span>
+        </p>
+        <div id="mcq-container">
+            </div>
+    </div>
+
+    <hr>
+
+    <div id="sq-section">
+        <h2 class="section-header">
+            <span class="sinhala-ui">කොටස II: ව්‍යුහගත ප්‍රශ්න 30 (SQs)</span>
+            <span class="english-ui">SECTION II: 30 Structured Questions (SQs)</span>
+        </h2>
+        <p>
+            <span class="sinhala-ui">ප්‍රශ්න කියවා, ලබා දී ඇති පෙළ කොටසේ සිංහලෙන් හෝ ඉංග්‍රීසියෙන් ඔබේ පිළිතුරු සපයන්න. 'මාර්ගෝපදේශය බලන්න' බොත්තම ක්ලික් කිරීමෙන් පසුව ආදර්ශ පිළිතුරක් (Model Guidance) දිස් වනු ඇත.</span>
+            <span class="english-ui">Read the questions and provide your answers in the given text area in Sinhala or English. A Model Guidance will appear after clicking the 'Reveal Guidance' button.</span>
+        </p>
+        <div id="sq-container">
+            </div>
+    </div>
+    
+    <div class="control-buttons">
+        <button class="check" onclick="checkActivity()"
+                data-sinhala="පිළිතුරු පරීක්ෂා කරන්න"
+                data-english="Check Answers">
+            පිළිතුරු පරීක්ෂා කරන්න (Check Answers)
+        </button>
+        <button class="reset" onclick="resetActivity()"
+                data-sinhala="මුල සිට ආරම්භ කරන්න"
+                data-english="Reset Activity">
+            මුල සිට ආරම්භ කරන්න (Reset Activity)
+        </button>
+    </div>
+
+</div>
+
+<script>
+    // --- MCQs Data (100 Questions) - NOW WITH english_options ---
+    const mcq_questions = [
+        { id: 1, sinhala: "තැපැල් කිරීමට ලියුමක් සකස් කරන විට පහත දැක්වෙන දේවල් අතර input (ආදාන) ලෙස සලකනු ලබන්නේ කුමක්ද?", english: "What is considered the input (ආදාන) when preparing a letter for mailing?", options: ["A. ලිපිනය ලිවීම", "B. ලියුම් කවරය අලවීම", "C. කඩදාසි, පෑන, ලියුම් කවරය, තැපැල් මුද්දරය", "D. ලියුම ලියුම් කවරයට දැමීම"], english_options: ["A. Writing the address", "B. Sealing the envelope", "C. Paper, pen, envelope, stamp", "D. Putting the letter in the envelope"], answer: 2, explanation: "Input යනු ක්‍රියාවලිය ආරම්භ කිරීමට පෙර අවශ්‍ය අමු ද්‍රව්‍යයන්ය. (Input is the raw material required before the process starts.)" },
+        { id: 2, sinhala: "ගැටලු විසඳීමේදී, output (ප්‍රතිදාන) අර්ථ දැක්වෙන්නේ:", english: "In problem solving, output (ප්‍රතිදාන) is defined as:", options: ["A. භාවිතා කරන ද්‍රව්‍ය", "B. අවසන් ප්‍රතිඵලය", "C. ගන්නා ලද පියවර", "D. පුනරාවර්තනය වන පියවර"], english_options: ["A. Materials used", "B. Final result", "C. Steps taken", "D. Repeating steps"], answer: 1, explanation: "Output යනු සැකසීමෙන් පසු ලැබෙන නිෂ්පාදනය/ප්‍රතිඵලයයි. (Output is the product/result obtained after processing.)" },
+        { id: 3, sinhala: "තේ සකස් කිරීමේ පියවරවල් අතර පුනරාවර්තනය ඇතුළත් වන්නේ කුමන පියවරේදීද?", english: "Which step in preparing tea involves repetition?", options: ["A. සීනි එකතු කිරීම", "B. වතුර වත් කිරීම", "C. කලවම් කර රස බැලීම", "D. එක් වරක් පමණක් රස බැලීම"], english_options: ["A. Adding sugar", "B. Pouring water", "C. Stirring and tasting", "D. Tasting only once"], answer: 2, explanation: "කැමති රසය ලැබෙන තෙක් කලවම් කිරීම සහ රස බැලීම පුනරාවර්තනය විය හැක. (Stirring and tasting may repeat until the desired flavor is achieved.)" },
+        { id: 4, sinhala: "පොත් පිටු 40 සහ පිටු 80 වර්ගවලට බෙදීමේදී, කුමන පියවරේදී selection (තෝරා ගැනීම) භාවිතා වේද?", english: "Which step in dividing books involves selection (තෝරා ගැනීම)?", options: ["A. ඇසුරුම අරින්න", "B. පොතක් ඉවතට ගන්න", "C. එය පිටු 40 ද 80 දැයි පරීක්ෂා කරන්න", "D. සහෝදරයන් දෙදෙනාට පොත් දෙන්න"], english_options: ["A. Open the package", "B. Take out a book", "C. Check if it's 40 or 80 pages", "D. Give books to two brothers"], answer: 2, explanation: "පොත් වර්ගය මත පදනම්ව තෝරා ගැනීම තීරණ ගැනීම භාවිතා කරයි. (Selection based on the book type uses decision-making.)" },
+        { id: 5, sinhala: "Alternative solutions (විකල්ප විසඳුම්) යන්නෙන් අදහස් වන්නේ:", english: "Alternative solutions (විකල්ප විසඳුම්) means:", options: ["A. සැමවිටම කෙටිම විසඳුම", "B. ගැටලුවක් විසඳීමට ඇති බහු මාර්ග", "C. වේගවත්ම ඇල්ගොරිතමය", "D. සංඛ්‍යාත්මක විසඳුම් පමණි"], english_options: ["A. Always the shortest solution", "B. Multiple paths to solve a problem", "C. The fastest algorithm", "D. Numerical solutions only"], answer: 1, explanation: "විකල්ප විසඳුම් යනු ගැටලුවක් විසඳීමට ඇති විවිධ වලංගු ක්‍රම වේ. (Alternative solutions are the various valid methods to solve a problem.)" },
+        { id: 6, sinhala: "පහත දැක්වෙන ප්‍රකාශ අතර වැරදි ප්‍රකාශය කුමක්ද?", english: "Which of the following statements is incorrect?", options: ["A. ඇල්ගොරිතමයක ඇතැම් පියවර අනුපිළිවෙල වෙනස් කළ හැක", "B. සියලු පියවර සැමවිටම දැඩි ලෙස පිළිවෙලට යොමු කළ යුතුය", "C. ඇතැම් පියවර ස්ථාවරව පවත්වා ගත යුතුය", "D. ඇල්ගොරිතම විකල්ප අනුපිළිවෙලක් ඇතුළත් කළ හැක"], english_options: ["A. The sequence of some steps in an algorithm can be changed", "B. All steps must always be strictly ordered", "C. Some steps must remain fixed", "D. Algorithms can include alternative sequences"], answer: 1, explanation: "සමහර පියවර හුවමාරු කළ හැකිය; සියල්ල දැඩි නොවේ. (Some steps can be swapped; not all are strict.)" },
+        { id: 7, sinhala: "පරිමිතිය සඳහා වන සුත්‍ර පෙන්වා දෙන්නේ සරලම විසඳුම තෝරා ගැනීම රඳා පවතින්නේ:", english: "The formula for perimeter shows choosing the simplest solution depends on:", options: ["A. කෙටිම කාලය", "B. අවම ක්‍රියාකාරකම්", "C. උපරිම විචල්‍ය", "D. විශාලතම සංඛ්‍යා"], english_options: ["A. Shortest time", "B. Minimum operations", "C. Maximum variables", "D. Largest numbers"], answer: 1, explanation: "හොඳම විසඳුම සාමාන්‍යයෙන් අඩු ක්‍රියාකාරකම් සහිත වේ. (The best solution usually involves fewer operations.)" },
+        { id: 8, sinhala: "\"If marks < 35 then Fail, else Pass\" යනු:", english: "\"If marks < 35 then Fail, else Pass\" is:", options: ["A. අනුක්‍රමය", "B. පුනරාවර්තනය", "C. තෝරා ගැනීම", "D. ලූපින්"], english_options: ["A. Sequence", "B. Repetition", "C. Selection", "D. Looping"], answer: 2, explanation: "එය කොන්දේසියක් මත පදනම්ව මාර්ග දෙකකින් එකක් තෝරා ගනී. (It selects one of two paths based on a condition.)" },
+        { id: 9, sinhala: "සංඛ්‍යා දෙකකින් විශාලතම සංඛ්‍යාව සොයා ගැනීමේදී, වලංගු විසඳුමක් වන්නේ කුමක්ද?", english: "In finding the largest of two numbers, what is a valid solution?", options: ["A. සංඛ්‍යා එකතු කිරීම", "B. සංඛ්‍යා අඩු කර ලකුණ පරීක්ෂා කිරීම", "C. සංඛ්‍යා ගුණ කිරීම", "D. අක්ෂර සංසන්දනය කිරීම"], english_options: ["A. Adding numbers", "B. Subtracting numbers and checking the sign", "C. Multiplying numbers", "D. Comparing characters"], answer: 1, explanation: "අඩු කිරීම සහ ලකුණ භාවිතා කිරීම විකල්ප ක්‍රමයකි. (Using subtraction and checking the sign is an alternative method.)" },
+        { id: 10, sinhala: "\"Solution space\" (විසඳුම් අවකාශය) යන යෙදුමෙන් අදහස් වන්නේ:", english: "The term \"Solution space\" (විසඳුම් අවකාශය) means:", options: ["A. එක් විසඳුමක් පමණි", "B. හැකි සියලුම විසඳුම්", "C. දිගම විසඳුම", "D. වැරදි විසඳුම්"], english_options: ["A. Only one solution", "B. All possible solutions", "C. The longest solution", "D. Wrong solutions"], answer: 1, explanation: "විසඳුම් අවකාශය යනු හැකි සියලුම විසඳුම්ගේ කුලකයයි. (The solution space is the set of all possible solutions.)" },
+        { id: 11, sinhala: "ඇල්ගොරිතමයක් හොඳින් විස්තර කෙරෙන්නේ:", english: "An algorithm (ඇල්ගොරිතමයක්) is best described as:", options: ["A. පරිගණක ක්‍රමලේඛනයක්", "B. ගැලීම් සටහනක්", "C. පියවරෙන් පියවර ක්‍රමයක්", "D. ගණිත ආකෘතියක්"], english_options: ["A. A computer program", "B. A flowchart", "C. A step-by-step method", "D. A mathematical model"], answer: 2, explanation: "ඇල්ගොරිතම ගැටලුවක් විසඳීම සඳහා පියවර අනුපිළිවෙල විස්තර කරයි. (Algorithms describe the sequence of steps to solve a problem.)" },
+        { id: 12, sinhala: "පියවර දැඩි අනුපිළිවෙලකින් අනුගමනය වන විට භාවිතා කරන පාලන ව්‍යුහය:", english: "The control structure used when steps are followed in strict sequence:", options: ["A. තෝරා ගැනීම", "B. පුනරාවර්තනය", "C. අනුක්‍රමය", "D. ලූපය"], english_options: ["A. Selection", "B. Repetition", "C. Sequence", "D. Loop"], answer: 2, explanation: "අනුක්‍රමය පියවර එකින් එක ක්‍රියාත්මක කරයි. (Sequence executes steps one after the other.)" },
+        { id: 13, sinhala: "Selection (තෝරාගැනීම) භාවිතා වන්නේ:", english: "Selection (තෝරාගැනීම) is used:", options: ["A. පියවර පුනරාවර්තනය විය යුතු විට", "B. තෝරා ගැනීමක් කළ යුතු විට", "C. පියවර අනුපිළිවෙලට ක්‍රියාත්මක විය යුතු විට", "D. අගයන් යළි සැකසිය යුතු විට"], english_options: ["A. When steps must be repeated", "B. When a choice must be made", "C. When steps must be executed in sequence", "D. When values need to be reset"], answer: 1, explanation: "තෝරා ගැනීම යනු කොන්දේසියක් මත පදනම්ව තෝරා ගැනීමයි. (Selection is choosing based on a condition.)" },
+        { id: 14, sinhala: "Repetition (පුනරාවර්තනය) සිදු වන්නේ:", english: "Repetition (පුනරාවර්තනය) occurs:", options: ["A. ක්‍රියාවලියක් එක් වරක් සිදු වන ව්ට", "B. ක්‍රියාවලියට තෝරා ගැනීම් දෙකක් අවශ්‍ය විට", "C. කොන්දේසිය සපුරා ඇති තෙක් පියවර පුනරාවර්තනය වන විට", "D. ප්‍රතිදානය මුද්‍රණය වන විට"], english_options: ["A. When a process occurs once", "B. When the process requires two selections", "C. When steps repeat until a condition is met", "D. When the output is printed"], answer: 2, explanation: "පුනරාවර්තනය කොන්දේසිය සත්‍ය වන තෙක් දිගටම පවතී. (Repetition continues as long as a condition is true.)" },
+        { id: 15, sinhala: "ගුරුවරයා නම් ගන්වා ගැනීමේදී භාවිතා කරන්නේ:", english: "When a teacher takes attendance, it uses:", options: ["A. අනුක්‍රමය", "B. තෝරා ගැනීම", "C. පුනරාවර්තනය", "D. ආවර්තනය"], english_options: ["A. Sequence", "B. Selection", "C. Repetition", "D. Recursion"], answer: 2, explanation: "සෑම ශිෂ්‍යයෙකු සඳහාම පුනරාවර්තනය වේ. (Repetition for every student.)" },
+        { id: 16, sinhala: "ව්‍යාජ කේතය හි පුනරාවර්තනය දැක්වීමට භාවිතා කරන යතුරු වචනය කුමක්ද?", english: "Which keyword is used to denote repetition in Pseudocode (ව්‍යාජ කේතය)?", options: ["A. IF", "B. READ", "C. WHILE", "D. DISPLAY"], english_options: ["A. IF", "B. READ", "C. WHILE", "D. DISPLAY"], answer: 2, explanation: "WHILE යනු ලූපින් ව්‍යුහයකි. (WHILE is a looping structure.)" },
+        { id: 17, sinhala: "හොඳ ඇල්ගොරිතමයක ගුණයක් නොවන්නේ කුමක්ද?", english: "Which is NOT a characteristic of a good algorithm (ඇල්ගොරිතමයක)?", options: ["A. පැහැදිලි පියවර", "B. වක්‍රාකාර බව", "C. අනුපිළිවෙල", "D. තාර්කික ප්‍රවාහය"], english_options: ["A. Clear steps", "B. Circularity", "C. Sequence", "D. Logical flow"], answer: 1, explanation: "ඇල්ගොරිතම වක්‍රාකාර නොවිය යුතුය. (Algorithms should not be circular.)" },
+        { id: 18, sinhala: "තැපැල් කිරීම සඳහා ඇල්ගොරිතමයක පියවරවල් අතර, හුවමාරු කළ හැකි පියවර කුමක්ද?", english: "Among the steps of an algorithm (ඇල්ගොරිතමයක) for mailing, which step can be swapped?", options: ["A. ලිපිනය ලිවීම සහ මුද්දර අලවීම", "B. ලියුම නැවීම සහ ලිවීම", "C. තැපැල් කිරීම සහ ලියුම ලිවීම", "D. නැවීම සහ ලියුම ඇතුළු කිරීම"], english_options: ["A. Writing the address and stamping", "B. Folding the letter and writing", "C. Mailing and writing the letter", "D. Folding and inserting the letter"], answer: 0, explanation: "පෙළපොතේ සඳහන් වන්නේ මෙම දෙක හුවමාරු කළ හැකි බවයි. (The textbook states these two can be swapped.)" },
+        { id: 19, sinhala: "මිනිසුන් 20 ක් අතර ටොපි 100 ක් බෙදීමට අවශ්‍ය වන්නේ:", english: "Dividing 100 toffees among 20 people requires:", options: ["A. තෝරා ගැනීම", "B. පුනරාවර්තනය", "C. අනුක්‍රමය", "D. Case ව්‍යුහය"], english_options: ["A. Selection", "B. Repetition", "C. Sequence", "D. Case structure"], answer: 1, explanation: "පුනරාවර්තනය: එක් ටොපි එකක් එක් අයෙකුට දෙන අතරතුර අවසන් වන තෙක්. (Repetition: Giving one toffee to one person until the end.)" },
+        { id: 20, sinhala: "“ජලය තම්බා නැති නම්, තම්බාලා දමන්න” යනු උදාහරණයක් වන්නේ:", english: "“If the water is not boiled, keep boiling” is an example of:", options: ["A. Case ව්‍යුහය", "B. ලූපය", "C. Nested selection", "D. අනුක්‍රමික ව්‍යුහය"], english_options: ["A. Case structure", "B. Loop", "C. Nested selection", "D. Sequential structure"], answer: 1, explanation: "තම්බාලා දැමීම ජලය සූදානම් වන තෙක් පුනරාවර්තනය වේ. (Boiling repeats until the water is ready.)" },
+        { id: 21, sinhala: "තීරණ ගැනීම සඳහා ගැලීම් සටහනේ සංකේතය වන්නේ:", english: "The symbol for decision making in a flowchart (ගැලීම් සටහන) is:", options: ["A. සෘජු කෝණාස්‍රය", "B. දියමන්තිය", "C. කවය", "D. සමාන්තර චලිතය"], english_options: ["A. Rectangle", "B. Diamond", "C. Circle", "D. Parallelogram"], answer: 1, explanation: "දියමන්තිය තීරණයක් දක්වයි. (Diamond indicates a decision.)" },
+        { id: 22, sinhala: "Input/output (ආදාන/ප්‍රතිදාන) සඳහා ගැලීම් සටහනේ සංකේතය වන්නේ:", english: "The symbol for input/output (ආදාන/ප්‍රතිදාන) in a flowchart (ගැලීම් සටහන) is:", options: ["A. සෘජු කෝණාස්‍රය", "B. කවය", "C. සමාන්තර චලිතය", "D. දියමන්තිය"], english_options: ["A. Rectangle", "B. Circle", "C. Parallelogram", "D. Diamond"], answer: 2, explanation: "සමාන්තර චලිතය - ආදාන/ප්‍රතිදාන. (Parallelogram - Input/Output.)" },
+        { id: 23, sinhala: "ගැලීම් සටහන ව්‍යාජ කේතය බවට පරිවර්තනය කරන විට, \"Start\" යන්න බවට පත්වන්නේ:", english: "When converting a flowchart (ගැලීම් සටහන) to Pseudocode (ව්‍යාජ කේතය), \"Start\" becomes:", options: ["A. STOP", "B. INPUT", "C. BEGIN", "D. PROCESS"], english_options: ["A. STOP", "B. INPUT", "C. BEGIN", "D. PROCESS"], answer: 2, explanation: "BEGIN යනු ව්‍යාජ කේතය එකක ආරම්භය දක්වයි. (BEGIN denotes the start of a Pseudocode.)" },
+        { id: 24, sinhala: "ගැලීම් සටහනක, ඊතල පෙන්වන්නේ:", english: "In a flowchart (ගැලීම් සටහනක), arrows show:", options: ["A. විචල්‍ය", "B. පාලන මාර්ගය", "C. දත්ත වර්ගය", "D. පරිකථන"], english_options: ["A. Variables", "B. Control path", "C. Data type", "D. Comments"], answer: 1, explanation: "ඊතල ක්‍රියාත්මක වීමේ අනුපිළිවෙල දක්වයි. (Arrows indicate the order of execution.)" },
+        { id: 25, sinhala: "තෝරා ගැනීම සඳහා ව්‍යාජ කේතය හි යතුරු වචනය වන්නේ:", english: "The keyword for selection in Pseudocode (ව්‍යාජ කේතය) is:", options: ["A. LOOP", "B. IF THEN - ELSE", "C. SHOW", "D. CALCULATE"], english_options: ["A. LOOP", "B. IF THEN - ELSE", "C. SHOW", "D. CALCULATE"], answer: 1, explanation: "IF ප්‍රකාශන තෝරා ගැනීම නිරූපණය කරයි. (IF statements represent selection.)" },
+        { id: 26, sinhala: "WHILE ලූපය ක්‍රියාත්මක වීම දිගටම කරගෙන යන්නේ:", english: "The WHILE loop continues executing:", options: ["A. කොන්දේසිය අසත්‍ය වූ පසු", "B. එක් වරක් පමණක්", "C. කොන්දේසිය සත්‍ය වන අතරතුර", "D. කොන්දේසියකින් තොරව"], english_options: ["A. After the condition becomes false", "B. Only once", "C. While the condition is true", "D. Without a condition"], answer: 2, explanation: "WHILE යනු කොන්දේසිය සත්‍යව පවතින අතරතුර පුනරාවර්තනය වේ. (WHILE repeats as long as the condition remains true.)" },
+        { id: 27, sinhala: "REPEAT...UNTIL ලූපය නතර වන්නේ කොන්දේසිය බවට පත් වූ විට:", english: "The REPEAT...UNTIL loop stops when the condition becomes:", options: ["A. අසත්‍ය", "B. සත්‍ය", "C. ශුන්‍ය", "D. ඍණ"], english_options: ["A. False", "B. True", "C. Zero", "D. Negative"], answer: 1, explanation: "UNTIL යනු කොන්දේසිය සත්‍ය වූ විට නතර වේ. (UNTIL stops when the condition becomes true.)" },
+        { id: 28, sinhala: "REPEAT ලූපවල, ප්‍රකාශ ක්‍රියාත්මක වන්නේ:", english: "In REPEAT loops, statements execute:", options: ["A. කොන්දේසිය පරීක්ෂා කිරීමට පෙර", "B. කොන්දේසිය සත්‍ය වූ විට පමණක්", "C. එක් වරක් පමණක්", "D. අහඹු අනුපිළිවෙලට"], english_options: ["A. Before checking the condition", "B. Only when the condition is true", "C. Only once", "D. In random order"], answer: 0, explanation: "පළමුව පුනරාවර්තනය කරන්න, පසුව පරීක්ෂා කරන්න. (Repeat first, then check.)" },
+        { id: 29, sinhala: "Nested selection යනු:", english: "Nested selection is:", options: ["A. තවත් IF එකක් තුළ IF", "B. IF WHILE", "C. REPEAT FOR", "D. අනුක්‍රමය තුළ CASE"], english_options: ["A. IF inside another IF", "B. IF WHILE", "C. REPEAT FOR", "D. CASE within sequence"], answer: 0, explanation: "එක් IF එකක් තවත් එකක් තුළ තබා ඇත. (One IF placed inside another.)" },
+        { id: 30, sinhala: "\"Repetition inside selection” යන්නෙන් අදහස් වන්නේ:", english: "\"Repetition inside selection” means:", options: ["A. ලූපය කොන්දේසියට පෙර සිදු වේ", "B. ලූපය අනුක්‍රමයට පසු සිදු වේ", "C. ලූපය කොන්දේසිය මත පදනම්ව සිදු වේ", "D. ලූපය කොන්දේසි නොමැතිව සිදු වේ"], english_options: ["A. Loop occurs before the condition", "B. Loop occurs after the sequence", "C. Loop occurs based on the condition", "D. Loop occurs without conditions"], answer: 2, explanation: "කොන්දේසිය පුනරාවර්තනය ක්‍රියාත්මක වේද යන්න තීරණය කරයි. (Condition determines if repetition is executed.)" },
+        { id: 31, sinhala: "ගැලීම් සටහන්වල \"Start/End\" සඳහා භාවිතා කරන සංකේතය වන්නේ:", english: "The symbol used for \"Start/End\" in flowcharts (ගැලීම් සටහන්වල) is:", options: ["A. සෘජු කෝණාස්‍රය", "B. දියමන්තිය", "C. තැටිය", "D. සමාන්තර චලිතය"], english_options: ["A. Rectangle", "B. Diamond", "C. Terminator", "D. Parallelogram"], answer: 2, explanation: "තැටිය ආරම්භක හා අවසාන ස්ථාන දක්වයි. (Terminator denotes start and end points.)" },
+        { id: 32, sinhala: "ගැලීම් සටහනක ක්‍රියාවලියක් නිරූපණය කරන සංකේතය කුමක්ද?", english: "Which symbol represents a process in a flowchart (ගැලීම් සටහනක)?", options: ["A. සෘජුකෝණාස්‍රය", "B. දියමන්තිය", "C. ඊතලය", "D. කවය"], english_options: ["A. Rectangle", "B. Diamond", "C. Arrow", "D. Circle"], answer: 0, explanation: "සෘජුකෝණාස්‍රය සැකසුම් පියවර පෙන්වයි. (Rectangle shows processing steps.)" },
+        { id: 33, sinhala: "ගැලීම් සටහනක් භාවිතා කිරීමේ අරමුණ වන්නේ:", english: "The purpose of using a flowchart (ගැලීම් සටහනක්) is:", options: ["A. කේතය ප්‍රතිස්ථාපනය කිරීම", "B. ඇල්ගොරිතම ප්‍රවාහය දෘශ්‍යමාන කිරීම", "C. මතක භාවිතය පෙන්වීම", "D. ක්‍රමලේඛ ප්‍රතිදානය පමණක් පෙන්වීම"], english_options: ["A. Replacing code", "B. Visualizing the algorithm flow", "C. Showing memory usage", "D. Only showing program output"], answer: 1, explanation: "ගැලීම් සටහන් පියවරෙන් පියවර තර්කය දෘශ්‍යමාන ආකෘතිගත කරයි. (Flowcharts visually model the step-by-step logic.)" },
+        { id: 34, sinhala: "ගැලීම් සටහනේ ව්‍යුහය \"selection\" රඳා පවතින්නේ:", english: "The structure \"selection\" in a flowchart (ගැලීම් සටහනේ) depends on:", options: ["A. ලූපය", "B. කොන්දේසිය", "C. ප්‍රතිදානය", "D. වැඩි කිරීම"], english_options: ["A. Loop", "B. Condition", "C. Output", "D. Increment"], answer: 1, explanation: "තෝරා ගැනීම කොන්දේසියක් මත පදනම්ව තීරණයක් භාවිතා කරයි. (Selection uses a decision based on a condition.)" },
+        { id: 35, sinhala: "\"FOR - DO” නිරූපණය කරන්නේ කුමන ආකාරයේ ව්‍යුහයද?", english: "“FOR - DO” represents what type of structure?", options: ["A. තීරණය", "B. ආදානය", "C. පුනරාවර්තනය", "D. ප්‍රතිදානය"], english_options: ["A. Decision", "B. Input", "C. Repetition", "D. Output"], answer: 2, explanation: "FOR-DO පියවර දන්නා වාර ගණනක් පුනරාවර්තනය කරයි. (FOR-DO repeats steps for a known number of times.)" },
+        { id: 36, sinhala: "ගැලීම් සටහනක, ඊතල දක්වන්නේ:", english: "In a flowchart (ගැලීම් සටහනක), arrows indicate:", options: ["A. ප්‍රතිදානය", "B. දත්ත වර්ග", "C. ප්‍රවාහ දිශාව", "D. මතක ලිපින"], english_options: ["A. Output", "B. Data types", "C. Direction of flow", "D. Memory addresses"], answer: 2, explanation: "ඊතල ක්‍රියාත්මක වීමේ අනුපිළිවෙල පෙන්වයි. (Arrows show the order of execution.)" },
+        { id: 37, sinhala: "ව්‍යාජ කේතය හි BEGIN යන්නෙන් දක්වන්නේ:", english: "BEGIN in Pseudocode (ව්‍යාජ කේතය) indicates:", options: ["A. ක්‍රමලේඛයේ අවසානය", "B. ක්‍රමලේඛයේ ආරම්භය", "C. ලූපෙන් පිටවීම", "D. දෝෂ පාලනය"], english_options: ["A. End of the program", "B. Start of the program", "C. Exiting the loop", "D. Error control"], answer: 1, explanation: "BEGIN ආරම්භක ස්ථානය දක්වයි. (BEGIN indicates the starting point.)" },
+        { id: 38, sinhala: "ආදානය සඳහා ව්‍යාජ කේතය හි භාවිතා කරන යතුරු වචනය කුමක්ද?", english: "Which keyword is used in Pseudocode (ව්‍යාජ කේතය) for input?", options: ["A. READ", "B. CALCULATE", "C. SHOW", "D. ENDIF"], english_options: ["A. READ", "B. CALCULATE", "C. SHOW", "D. ENDIF"], answer: 0, explanation: "READ/INPUT දත්ත ලැබීම සඳහා භාවිතා වේ. (READ/INPUT is used to receive data.)" },
+        { id: 39, sinhala: "ව්‍යාජ කේතය ''IF condition THEN\" නිරූපණය කරන්නේ:", english: "Pseudocode (ව්‍යාජ කේතය) ''IF condition THEN\" represents:", options: ["A. අනුක්‍රමය", "B. පුනරාවර්තනය", "C. තෝරා ගැනීම", "D. උපක්‍රමලේඛය"], english_options: ["A. Sequence", "B. Repetition", "C. Selection", "D. Subprogram"], answer: 2, explanation: "IF හැකි මාර්ග අතර තෝරා ගනී. (IF selects among possible paths.)" },
+        { id: 40, sinhala: "WHILE ලූපය අවසන් වන්නේ කොන්දේසිය බවට පත් වූ විට:", english: "The WHILE loop ends when the condition becomes:", options: ["A. සත්‍ය", "B. අසත්‍ය", "C. ශුන්‍ය", "D. ධන"], english_options: ["A. True", "B. False", "C. Zero", "D. Positive"], answer: 1, explanation: "WHILE කොන්දේසිය සත්‍ය වන අතරතුර පුනරාවර්තනය වේ. (WHILE repeats while the condition is true.)" },
+        { id: 41, sinhala: "REPEAT..UNTIL හි, ප්‍රකාශ ක්‍රියාත්මක වන්නේ:", english: "In REPEAT..UNTIL, statements execute:", options: ["A. කොන්දේසිය පරීක්ෂා කිරීමට පෙර", "B. ලූපය සම්පූර්ණ වූ පසු", "C. එක් වරක් පමණක්", "D. කොන්දේසිය සත්‍ය වූ විට පමණක්"], english_options: ["A. Before checking the condition", "B. After the loop is complete", "C. Only once", "D. Only when the condition is true"], answer: 0, explanation: "පළමුව පුනරාවර්තනය, පසුව පරීක්ෂා කරන්න. (Repeat first, then check.)" },
+        { id: 42, sinhala: "පහත දැක්වෙන දේවල් අතර ව්‍යාජ කේතය බවට පරිවර්තනය කළ හැක්කේ කුමක්ද?", english: "Which of the following can be converted to Pseudocode (ව්‍යාජ කේතය)?", options: ["A. ගැලීම් සටහන", "B. පින්තූරය", "C. දෘඪාංගය", "D. (නොමැත)"], english_options: ["A. Flowchart", "B. Picture", "C. Hardware", "D. (None)"], answer: 0, explanation: "ගැලීම් සටහන් ව්‍යාජ කේතය බවට පරිවර්තනය කළ හැකිය. (Flowcharts can be converted to Pseudocode.)" },
+        { id: 43, sinhala: "ව්‍යාජ කේතය යනු:", english: "Pseudocode (ව්‍යාජ කේතය) is:", options: ["A. ක්‍රමලේඛන භාෂාවක්", "B. ඉංග්‍රීසි වැනි පියවර", "C. දෘඪාංග ආකෘතියක්", "D. ද්විමය කේතය"], english_options: ["A. A programming language", "B. English-like steps", "C. A hardware model", "D. Binary code"], answer: 1, explanation: "ව්‍යාජ කේතය සරල ඉංග්‍රීසි වැනි වචන භාවිතා කරයි. (Pseudocode uses simple English-like words.)" },
+        { id: 44, sinhala: "“Total := Total + N” ප්‍රකාශයෙන් අදහස් වන්නේ:", english: "The expression “Total := Total + N” means:", options: ["A. ගණිතමය සමීකරණය", "B. පැවරීම", "C. ලූපය", "D. සංසන්දනය"], english_options: ["A. Mathematical equation", "B. Assignment", "C. Loop", "D. Comparison"], answer: 1, explanation: "එය විචල්‍යයකට නව අගයක් පවරයි. (It assigns a new value to a variable.)" },
+        { id: 45, sinhala: "තෝරාගැනීම පෙන්වන උදාහරණය කුමක්ද?", english: "Which example shows selection?", options: ["A. FOR I to 1 to 5", "B. Total := A + B", "C. IF N > 0 THEN", "D. READ Number"], english_options: ["A. FOR I to 1 to 5", "B. Total := A + B", "C. IF N > 0 THEN", "D. READ Number"], answer: 2, explanation: "IF යනු තීරණ ගැනීමේ ව්‍යුහයකි. (IF is a decision structure.)" },
+        { id: 46, sinhala: "නිවැරදි WHILE උදාහරණයක් වන්නේ කුමක්ද?", english: "What is a correct WHILE example?", options: ["A. WHILE X = 0", "B. WHILE X DO", "C. WHILE X < 10 DO", "D. WHILE END"], english_options: ["A. WHILE X = 0", "B. WHILE X DO", "C. WHILE X < 10 DO", "D. WHILE END"], answer: 2, explanation: "කොන්දේසිය ලබා දිය යුතුය. (A condition must be provided.)" },
+        { id: 47, sinhala: "ගැලීම් සටහන් වල connector සංකේතය භාවිතා වන්නේ:", english: "The connector symbol in flowcharts (ගැලීම් සටහන්) is used to:", options: ["A. පිටු සම්බන්ධ කිරීමට", "B. පරිකථන එක් කිරීමට", "C. ප්‍රවාහය නතර කිරීමට", "D. ගණනය කිරීම සිදු කිරීමට"], english_options: ["A. To connect pages", "B. To add comments", "C. To stop the flow", "D. To perform a calculation"], answer: 0, explanation: "සම්බන් ධක වෙන් කරන ලද කොටස් සම්බන් ධ කරයි. (Connectors link separated parts.)" },
+        { id: 48, sinhala: "ව්‍යාජ කේතය හි “DISPLAY” යන්නෙන් අදහස් වන්නේ:", english: "“DISPLAY” in Pseudocode (ව්‍යාජ කේතය) means:", options: ["A. පවරන්න", "B. ප්‍රතිදානය", "C. ලූපය", "D. නතර කරන්න"], english_options: ["A. Assign", "B. Output", "C. Loop", "D. Stop"], answer: 1, explanation: "DISPLAY පරිශීලකයාට ප්‍රතිදානය පෙන්වයි. (DISPLAY shows the output to the user.)" },
+        { id: 49, sinhala: "ව්‍යාජ කේතය ගැන සත්‍ය ප්‍රකාශය කුමක්ද?", english: "Which statement about Pseudocode (ව්‍යාජ කේතය) is true?", options: ["A. යන්ත්‍රය මත රඳා පවතී", "B. ඉංග්‍රීසි වැනි වචන භාවිතා කරයි", "C. තේරුම් ගැනීමට අපහසුය", "D. සෘජුව ක්‍රියාත්මක වේ"], english_options: ["A. Machine dependent", "B. Uses English-like words", "C. Difficult to understand", "D. Executed directly"], answer: 1, explanation: "ව්‍යාජ කේතය කියවිය හැකි හා ස්වාධීන වේ. (Pseudocode is readable and independent.)" },
+        { id: 50, sinhala: "ගැලීම් සටහනක තීරණයක් සතුව තිබිය යුතුය:", english: "A decision in a flowchart (ගැලීම් සටහනක) must have:", options: ["A. “Yes” ප්‍රතිදානය පමණක්", "B. “No” ප්‍රතිදානය පමණක්", "C. ශාඛා දෙකක්", "D. ශාඛා නැත"], english_options: ["A. Only “Yes” output", "B. Only “No” output", "C. Two branches", "D. No branches"], answer: 2, explanation: "තීරණය අවශ්‍ය කරන්නේ Yes/No හෝ True/False වේ. (Decision requires Yes/No or True/False.)" },
+        { id: 51, sinhala: "පහත දැක්වෙන දේවල් අතර වලංගු පැස්කල් හඳුන්වනක් වන්නේ කුමක්ද?", english: "Which of the following is a valid Pascal Identifier (හඳුන්වනක්)?", options: ["A. name?", "B. First_Name", "C. Total%", "D. Student Name"], english_options: ["A. name?", "B. First_Name", "C. Total%", "D. Student Name"], answer: 1, explanation: "හඳුන්වන සංඛ්‍යාවලින් ආරම්භ කිරීමට හෝ හිස්තැන් ඇතුළත් කිරීමට නොහැක. (Identifiers cannot start with numbers or contain spaces.)" },
+        { id: 52, sinhala: "හඳුන්වනවල අවසර නැති දේ කුමක්ද?", english: "What is not allowed in Identifiers (හඳුන්වනවල)?", options: ["A. යටි ඉර", "B. සංඛ්‍යා", "C. හිස්තැන්", "D. අක්ෂර"], english_options: ["A. Underscore", "B. Numbers", "C. Spaces", "D. Characters"], answer: 2, explanation: "හිස්තැන් හඳුන්වන අවලංගු කරයි. (Spaces invalidate identifiers.)" },
+        { id: 53, sinhala: "පැස්කල් හි ඇවිරුණු පද (Reserved words):", english: "Reserved words (ඇවිරුණු පද) in Pascal:", options: ["A. හඳුන්වන ලෙස භාවිතා කළ හැක", "B. හඳුන්වන ලෙස භාවිතා කළ නොහැක", "C. විකල්ප වේ", "D. සංකේත වේ"], english_options: ["A. Can be used as identifiers", "B. Cannot be used as identifiers", "C. Are optional", "D. Are symbols"], answer: 1, explanation: "ඇවිරුණු පද වලට පැස්කල් හි දැනටමත් අර්ථයක් ඇත. (Reserved words already have meaning in Pascal.)" },
+        { id: 54, sinhala: "බූලියන් අගයක් වන්නේ කුමක්ද?", english: "What is a Boolean value?", options: ["A. “True”", "B. 23", "C. ‘A’", "D. 0.56"], english_options: ["A. “True”", "B. 23", "C. ‘A’", "D. 0.56"], answer: 0, explanation: "බූලියන් අගයන් True හෝ False වේ. (Boolean values are True or False.)" },
+        { id: 55, sinhala: "Real දත්ත වර්ගයක් ගබඩා කරන්නේ:", english: "A Real data type stores:", options: ["A. පූර්ණ සංඛ්‍යා පමණි", "B. අක්ෂර", "C. දශම අගයන්", "D. බූලියන් පමණි"], english_options: ["A. Integers only", "B. Characters", "C. Decimal values", "D. Booleans only"], answer: 2, explanation: "Real භාගික සංඛ්‍යා ගබඩා කරයි. (Real stores fractional numbers.)" },
+        { id: 56, sinhala: "Char අගයන් අවට ඇති කරන්නේ:", english: "Char values are enclosed by:", options: ["A. “ ”", "B. ‘ ’", "C. ( )", "D. < >"], english_options: ["A. “ ”", "B. ‘ ’", "C. ( )", "D. < >"], answer: 1, explanation: "Char තනි උපුටා දැක්වීම් භාවිතා කරයි. (Char uses single quotes.)" },
+        { id: 57, sinhala: "පැස්කල් හි විචල්‍යන් අර්ථ දක්වන්නේ භාවිතා කරමින්:", english: "Variables in Pascal are defined using:", options: ["A. const", "B. var", "C. begin", "D. type"], english_options: ["A. const", "B. var", "C. begin", "D. type"], answer: 1, explanation: "var විචල්‍ය ප්‍රකාශන හඳුන්වා දෙයි. (var introduces variable declarations.)" },
+        { id: 58, sinhala: "නියත අර්ථ දක්වන්නේ භාවිතා කරමින්:", english: "Constants are defined using:", options: ["A. var", "B. begin", "C. const", "D. if"], english_options: ["A. var", "B. begin", "C. const", "D. if"], answer: 2, explanation: "නියත const භාවිතා කරයි. (Constants use const.)" },
+        { id: 59, sinhala: "වලංගු නියත ප්‍රකාශනයක් වන්නේ කුමක්ද?", english: "What is a valid constant declaration?", options: ["A. const Data := 10", "B. const Max = 100;", "C. var Max = 10", "D. const Max = 10"], english_options: ["A. const Data := 10", "B. const Max = 100;", "C. var Max = 10", "D. const Max = 10"], answer: 1, explanation: "නිවැරදි පැස්කල් නියත වාක්‍ය රීතිය. (Correct Pascal constant syntax.)" },
+        { id: 60, sinhala: "පැස්කල් හි පැවරීමේ කාරක වන්නේ:", english: "The assignment operator (කාරක) in Pascal is:", options: ["A. =", "B. :=", "C. ==", "D. =>"], english_options: ["A. =", "B. :=", "C. ==", "D. =>"], answer: 1, explanation: "පැස්කල් පැවරීම සඳහා := භාවිතා කරයි. (Pascal uses := for assignment.)" },
+        { id: 61, sinhala: "සම්මත Integer වර්ගය ගබඩා කරන්නේ:", english: "The standard Integer type stores:", options: ["A. බූලියන්", "B. වචන", "C. පූර්ණ සංඛ්‍යා", "D. අක්ෂර පමණි"], english_options: ["A. Boolean", "B. Words", "C. Integers", "D. Characters only"], answer: 2, explanation: "Integer පූර්ණ සංඛ්‍යා. (Integer whole numbers.)" },
+        { id: 62, sinhala: "String එකක් නිරූපණය කරන්නේ:", english: "A String represents:", options: ["A. අක්ෂර අරාවක්", "B. තනි සංඛ්‍යාවක්", "C. අක්ෂර පමණි", "D. ඉලක්කම් පමණි"], english_options: ["A. An array of characters", "B. A single number", "C. Characters only", "D. Digits only"], answer: 0, explanation: "String අක්ෂර අනුපිළිවෙල. (String sequence of characters.)" },
+        { id: 63, sinhala: "නිවැරදි විචල්‍ය ප්‍රකාශනයක් වන්නේ කුමක්ද?", english: "What is a correct variable declaration?", options: ["A. var Total := integer;", "B. Total : integer;", "C. var Total : integer;", "D. Total : integer var;"], english_options: ["A. var Total := integer;", "B. Total : integer;", "C. var Total : integer;", "D. Total : integer var;"], answer: 2, explanation: "නිවැරදි පැස්කල් විචල්‍ය ප්‍රකාශනය. (Correct Pascal variable declaration.)" },
+        { id: 64, sinhala: "ඇවිරුණු පද (Reserved words) උදාහරණයක් වන්නේ:", english: "An example of a Reserved word (ඇවිරුණු පද) is:", options: ["A. sum", "B. begin", "C. student", "D. compute"], english_options: ["A. sum", "B. begin", "C. student", "D. compute"], answer: 1, explanation: "BEGIN යනු ඇවිරුණු පදයකි. (BEGIN is a reserved word.)" },
+        { id: 65, sinhala: "පහත දේවල් හඳුන්වනවල අවසර නැත:", english: "The following is not allowed in Identifiers (හඳුන්වනවල):", options: ["A. @", "B. _", "C. සංඛ්‍යා", "D. අක්ෂර"], english_options: ["A. @", "B. _", "C. Numbers", "D. Letters"], answer: 0, explanation: "විශේෂ අක්ෂර යටි ඉර හැර අවසර නැත. (Special characters other than underscore are not allowed.)" },
+        { id: 66, sinhala: "නියතයක අගය:", english: "The value of a constant:", options: ["A. ක්‍රමලේඛය අතරතුර වෙනස්වේ", "B. කිසි විටෙක වෙනස් නොවේ", "C. එක් වරක් පමණක් වෙනස් වේ", "D. ලූපය මත රඳා පවතී"], english_options: ["A. Changes during the program", "B. Never changes", "C. Changes only once", "D. Depends on the loop"], answer: 1, explanation: "නියතය වෙනස් නොවී පවතී. (A constant remains unchanged.)" },
+        { id: 67, sinhala: "පැස්කල් ක්‍රමලේඛයක් සැමවිටම අවසන් වන්නේ:", english: "A Pascal program always ends with:", options: ["A. EXIT", "B. END.", "C. FINISH", "D. STOP"], english_options: ["A. EXIT", "B. END.", "C. FINISH", "D. STOP"], answer: 1, explanation: "ප්‍රධාන බ්ලොක් END. සමඟ අවසන් වේ. (The main block ends with END. )" },
+        { id: 68, sinhala: "වලංගු Char literal එකක් වන්නේ කුමක්ද?", english: "What is a valid Char literal?", options: ["A. ‘7’", "B. “Hello”", "C. 7", "D. 7.8"], english_options: ["A. ‘7’", "B. “Hello”", "C. 7", "D. 7.8"], answer: 0, explanation: "අක්ෂර තනි උපුටා දැක්විය යුතුය. (Characters must be single-quoted.)" },
+        { id: 69, sinhala: "Real අගයන් ඇතුළත් කරන්නේ:", english: "Real values include:", options: ["A. භාගික කොටස", "B. පූර්ණ සංඛ්‍යා පමණි", "C. බූලියන්", "D. අක්ෂර"], english_options: ["A. Fractional part", "B. Integers only", "C. Boolean", "D. Characters"], answer: 0, explanation: "Real දශම (භාගික) අගයන් ගබඩා කරයි. (Real stores decimal (fractional) values.)" },
+        { id: 70, sinhala: "\"var a, b : real;\" ප්‍රකාශය අර්ථ දක්වන්නේ:", english: "The declaration \"var a, b : real;\" defines:", options: ["A. එක් විචල්‍යයක්", "B. විචල්‍ය දෙකක්", "C. නියතයක්", "D. දෝෂයක්"], english_options: ["A. One variable", "B. Two variables", "C. A constant", "D. An error"], answer: 1, explanation: "a සහ b යනු real විචල්‍ය දෙකකි. (a and b are two real variables.)" },
+        { id: 71, sinhala: "DIV කාරක ලබා දෙන්නේ:", english: "The DIV operator (කාරක) gives:", options: ["A. ඉතිරිය", "B. නිශ්චිත බෙදීමේ ප්‍රතිඵලය", "C. පූර්ණ සංඛ්‍යා බෙදීමේ ප්‍රතිඵලය", "D. බූලියන් අගය"], english_options: ["A. Remainder", "B. Result of exact division", "C. Result of integer division", "D. Boolean value"], answer: 2, explanation: "DIV පූර්ණ සංඛ්‍යා බෙදීම සිදු කරයි. (DIV performs integer division.)" },
+        { id: 72, sinhala: "MOD කාරක ලබා දෙන්නේ:", english: "The MOD operator (කාරක) gives:", options: ["A. බෙදුම්ලත්", "B. ඉතිරිය", "C. දෝෂය", "D. බූලියන් අගය"], english_options: ["A. Quotient", "B. Remainder", "C. Error", "D. Boolean value"], answer: 1, explanation: "MOD ඉතිරිය ලබා දෙයි. (MOD gives the remainder.)" },
+        { id: 73, sinhala: "17 MOD 5 = ?", english: "17 MOD 5 = ?", options: ["A. 2", "B. 3", "C. 1", "D. 5"], english_options: ["A. 2", "B. 3", "C. 1", "D. 5"], answer: 0, explanation: "17 / 5 div ඉතිරිය 2 ලබා දෙයි. (17 / 5 leaves a remainder of 2.)" },
+        { id: 74, sinhala: "තාර්කික කාරක වන්නේ කුමක්ද?", english: "What is a logical operator (කාරක)?", options: ["A. +", "B. AND", "C. -", "D. /"], english_options: ["A. +", "B. AND", "C. -", "D. /"], answer: 1, explanation: "AND, OR, NOT යනු තාර්කික කාරක වේ. (AND, OR, NOT are logical operators.)" },
+        { id: 75, sinhala: "සංසන්දනය කිරීමේදී භාවිතා කරන කාරක වන්නේ:", english: "The operator (කාරක) used for comparison is:", options: ["A. +", "B. =", "C. :=", "D. DIV"], english_options: ["A. +", "B. =", "C. :=", "D. DIV"], answer: 1, explanation: "= සංසන්දනය සඳහා භාවිතා වේ. (= is used for comparison.)" },
+        { id: 76, sinhala: "පැවරීමේ ප්‍රකාශනයකදී, වම් පැත්තේ තිබිය යුත්තේ:", english: "In an assignment statement, the left side must be a:", options: ["A. නියත", "B. විචල්‍ය", "C. ප්‍රකාශනය", "D. සංසන්දනය"], english_options: ["A. Constant", "B. Variable", "C. Expression", "D. Comparison"], answer: 1, explanation: "විචල්‍යයකට අගය පැවරිය යුතුය. (A value must be assigned to a variable.)" },
+        { id: 77, sinhala: "Nested IF යන්නෙන් අදහස් කරන්නේ:", english: "Nested IF means:", options: ["A. IF ප්‍රකාශන 3ක්", "B. ලූපයක්", "C. තවත් IF එකක් තුළ IF", "D. තීරණයක් නැත"], english_options: ["A. 3 IF statements", "B. A loop", "C. IF inside another IF", "D. No decision"], answer: 2, explanation: "තවත් IF එකක් තුළ IF. (An IF inside another IF.)" },
+        { id: 78, sinhala: "CASE ව්‍යුහය වඩාත් සුදුසු වන්නේ:", english: "The CASE structure is best for:", options: ["A. සරල IF", "B. බහු විවික්ත අගයන්", "C. පුනරාවර්තනය", "D. Real අගයන්"], english_options: ["A. Simple IF", "B. Multiple discrete values", "C. Repetition", "D. Real values"], answer: 1, explanation: "CASE බහු විවික්ත අගයන් හසුරුවයි. (CASE handles multiple discrete values.)" },
+        { id: 79, sinhala: "“FOR I := 1 TO 10” පුනරාවර්තනය වන්නේ:", english: "“FOR I := 1 TO 10” repeats:", options: ["A. 9 වතාවක්", "B. 10 වතාවක්", "C. 11 වතාවක්", "D. I = 5 වන තෙක්"], english_options: ["A. 9 times", "B. 10 times", "C. 11 times", "D. Until I = 5"], answer: 1, explanation: "1 සිට 10 දක්වා ඇතුළත්ව ක්‍රියාත්මක වේ. (Executes from 1 to 10 inclusive.)" },
+        { id: 80, sinhala: "“FOR I := 10 DOWNTO 1” යනු:", english: "“FOR I := 10 DOWNTO 1” is:", options: ["A. ඉදිරි ලූපය", "B. පසුපස ලූපය", "C. අනන්ත ලූපය", "D. දෝෂය"], english_options: ["A. Forward loop", "B. Backward loop", "C. Infinite loop", "D. Error"], answer: 1, explanation: "DOWNTO පහළට ගණන් කරයි. (DOWNTO counts backwards.)" },
+        { id: 81, sinhala: "WHILE ලූපය කොන්දේසිය පරීක්ෂා කරන්නේ:", english: "The WHILE loop checks the condition:", options: ["A. ශරීරය ක්‍රියාත්මක කිරීමෙන් පසු", "B. ශරීරය ක්‍රියාත්මක කිරීමට පෙර", "C. ප්‍රතිදානය අතරතුර", "D. ක්‍රමලේඛය අවසානයේ"], english_options: ["A. After executing the body", "B. Before executing the body", "C. During output", "D. At the end of the program"], answer: 1, explanation: "WHILE ලූපයට ඇතුළත් වීමට පෙර පරීක්ෂා කරයි. (WHILE checks before entering the loop.)" },
+        { id: 82, sinhala: "REPEAT ලූපය නතර වන්නේ:", english: "The REPEAT loop stops:", options: ["A. කොන්දේසිය සත්‍ය වූ විට", "B. කොන්දේසිය අසත්‍ය වූ විට", "C. ආරම්භය අවුලුණු විට", "D. ප්‍රතිදානය මුද්‍රණය වූ විට"], english_options: ["A. When the condition becomes true", "B. When the condition becomes false", "C. When the start is triggered", "D. When the output is printed"], answer: 0, explanation: "UNTIL කොන්දේසිය සත්‍ය විය යුතුය. (UNTIL condition must be true.)" },
+        { id: 83, sinhala: "WHILE ලූපය:", english: "The WHILE loop:", options: ["A. කිසි විටෙක ක්‍රියාත්මක නොවිය හැක", "B. සැමවිටම ක්‍රියාත්මක වේ", "C. පසුපසට ක්‍රියාත්මක වේ", "D. කොන්දේසිය මත රඳා පවතී"], english_options: ["A. May never execute", "B. Always executes", "C. Executes backwards", "D. Depends on the condition"], answer: 0, explanation: "ආරම්භයේදීම කොන්දේසිය අසත්‍ය නම් ලූපය කිසි විටෙක ක්‍රියාත්මක නොවේ. (If the condition is false at the start, the loop may never execute.)" },
+        { id: 84, sinhala: "REPEAT ලූපය:", english: "The REPEAT loop:", options: ["A. පළමු වරට ක්‍රියාත්මක වේ", "B. කොන්දේසිය සත්‍ය නම් පමණක් ක්‍රියාත්මක වේ", "C. කොන්දේසිය සත්‍ය වන තෙක් ක්‍රියාත්මක නොවේ", "D. කොන්දේසිය පරීක්ෂා කිරීමට පෙර අවසන් වේ"], english_options: ["A. Executes the first time", "B. Executes only if the condition is true", "C. Does not execute until the condition is true", "D. Ends before checking the condition"], answer: 0, explanation: "REPEAT ලූපය කොන්දේසිය පරීක්ෂා කිරීමට පෙර (අවම වශයෙන් එක් වරක්) ක්‍රියාත්මක වේ. (REPEAT loop executes at least once before checking the condition.)" },
+        { id: 85, sinhala: "FOR ලූපය භාවිතා කරන්නේ:", english: "The FOR loop is used when:", options: ["A. පුනරාවර්තන ගණන නොදන්නා විට", "B. නිශ්චිත වාර ගණනක් අවශ්‍ය විට", "C. කොන්දේසිය පරීක්ෂා කිරීම අවශ්‍ය නොවන විට", "D. කොන්දේසිය ආරම්භයේදී පරීක්ෂා කළ විට"], english_options: ["A. When the number of repetitions is unknown", "B. When a definite number of times is required", "C. When condition checking is not required", "D. When the condition is checked at the start"], answer: 1, explanation: "FOR ලූප නිශ්චිත (දන්නා) පුනරාවර්තන සංඛ්‍යාවක් සඳහා වේ. (FOR loops are for a definite (known) number of repetitions.)" },
+        { id: 86, sinhala: "CASE ව්‍යුහය වෙනුවට භාවිතා කළ හැක්කේ:", english: "The CASE structure can be replaced by:", options: ["A. FOR loop", "B. WHILE loop", "C. Nested IF", "D. REPEAT loop"], english_options: ["A. FOR loop", "B. WHILE loop", "C. Nested IF", "D. REPEAT loop"], answer: 2, explanation: "Nested IF ප්‍රකාශන CASE වැනි බහු මාර්ග හැසිරවීමට භාවිතා කළ හැක. (Nested IF statements can handle multiple paths like CASE.)" },
+        { id: 87, sinhala: "N MOD 2 = 0 පරීක්ෂා කරන්නේ:", english: "N MOD 2 = 0 checks for:", options: ["A. සංඛ්‍යාව යුගලනය කිරීම", "B. ඉතිරි ශුන්‍ය ද යන්න", "C. ඉරට්ටේ/ඔත්තේ", "D. ප්‍රතිඵලය පූර්ණ සංඛ්‍යාවක් ද යන්න"], english_options: ["A. Pairing the number", "B. Whether the remainder is zero", "C. Even/Odd", "D. Whether the result is an integer"], answer: 2, explanation: "ඉතිරිය 0 නම්, එය ඉරට්ටේ සංඛ්‍යාවකි; එසේ නොමැති නම්, ඔත්තේය. (If remainder is 0, it is even; otherwise, odd.)" },
+        { id: 88, sinhala: "“IF cho = ‘A’ THEN” පරීක්ෂා කරන්නේ:", english: "“IF cho = ‘A’ THEN” checks for:", options: ["A. සංඛ්‍යාව", "B. අක්ෂරය", "C. Real අගය", "D. බූලියන් පමණි"], english_options: ["A. Number", "B. Character", "C. Real value", "D. Boolean only"], answer: 1, explanation: "cho යනු අක්ෂර විචල්‍යයකි. (cho is a character variable.)" },
+        { id: 89, sinhala: "e\_count := e\_count + 1 භාවිතා වන්නේ:", english: "e\_count := e\_count + 1 is used for:", options: ["A. යළි සැකසීම", "B. අයිතම ගණන් කිරීම", "C. තෝරාගැනීම", "D. ප්‍රතිදානය කිරීම"], english_options: ["A. Resetting", "B. Counting items", "C. Selection", "D. Outputting"], answer: 1, explanation: "ගණන වැඩි කරයි. (Increments the count.)" },
+        { id: 90, sinhala: "අවසන් කොන්දේසියක් නොමැතිව ලූපින් යන්නෙන් යොමු වන්නේ:", english: "Looping without a termination condition refers to:", options: ["A. පිරිසිදු කේතය", "B. අනන්ත ලූපය", "C. වඩා හොඳ ප්‍රතිදානය", "D. දෝෂ නිරාකරණය"], english_options: ["A. Clean code", "B. Infinite loop", "C. Better output", "D. Debugging"], answer: 1, explanation: "අවසානයක් නොමැතිව ලූපය කිසි විටෙක නතර නොවේ. (Loop without end never stops.)" },
+        { id: 91, sinhala: "අරාවක් ගබඩා කරන්නේ අයිතම වල:", english: "An array stores items of:", options: ["A. විවිධ වර්ග", "B. එකම දත්ත වර්ගය", "C. Strings පමණි", "D. Integers පමණි"], english_options: ["A. Different types", "B. The same data type", "C. Strings only", "D. Integers only"], answer: 1, explanation: "අරාවේ මූලද්‍රව්‍ය එක් දත්ත වර්ගයක් හවුලේ කළ යුතුය. (Array elements must share one data type.)" },
+        { id: 92, sinhala: "අරා දර්ශකය ආරම්භ වන්නේ:", english: "Array indexing starts at:", options: ["A. ප්‍රකාශනය මත රඳා පවතී", "B. සැමවිටම 1", "C. සැමවිටම 0", "D. නිර්වචනය කර නැත"], english_options: ["A. Depends on the declaration", "B. Always 1", "C. Always 0", "D. Undefined"], answer: 0, explanation: "ක්‍රමලේඛකරු දර්ශක පරාසය නිර්වචනය කරයි. (Programmer defines the index range.)" },
+        { id: 93, sinhala: "\"marks : array [0..34] of integer\" ගබඩා කරන්නේ:", english: "“marks : array [0..34] of integer” stores:", options: ["A. අගයන් 34", "B. අගයන් 35", "C. අගයන් 0", "D. අගයන් 30"], english_options: ["A. 34 values", "B. 35 values", "C. 0 values", "D. 30 values"], answer: 1, explanation: "0 සිට 34 දක්වා (35 මූලද්‍රව්‍ය). (0 to 34 inclusive (35 elements).)" },
+        { id: 94, sinhala: "උපක්‍රමලේඛය යනු:", english: "A subprogram is:", options: ["A. ක්‍රමලේඛයක කොටසක්", "B. දත්ත ව්‍යුහයක්", "C. විචල්‍යයක්", "D. ප්‍රධාන ක්‍රමලේඛය"], english_options: ["A. A part of a program", "B. A data structure", "C. A variable", "D. The main program"], answer: 0, explanation: "උපක්‍රමලේඛය (Subprogram) යනු විශාල ක්‍රමලේඛයක මොඩියුලයක්/කොටසකි. (Subprogram is a module/part of a larger program.)" },
+        { id: 95, sinhala: "ශ්‍රිතයක් (Function) සැමවිටම:", english: "A Function always:", options: ["A. ප්‍රතිදාන නැත", "B. අගයක් ලබා දෙයි", "C. අරාවක් භාවිතා කරයි", "D. ක්‍රියා පටිපාටියක් අඩංගු වේ"], english_options: ["A. No output", "B. Returns a value", "C. Uses an array", "D. Contains a procedure"], answer: 1, explanation: "ශ්‍රිතයක් (Function) අගයක් ආපසු ලබා දිය යුතුය. (A Function must return a value.)" },
+        { id: 96, sinhala: "ක්‍රියා පටිපාටියක් (Procedure) භාවිතා කරන්නේ:", english: "A Procedure is used when:", options: ["A. අගයක් ලබා දිය යුතු විට", "B. අගයක් ආපසු ලබා දිය යුතු නොවන විට", "C. ආවර්තනය අවශ්‍ය විට", "D. ක්‍රමලේඛය අවසන් වූ විට"], english_options: ["A. When a value must be provided", "B. When a value should not be returned", "C. When recursion is required", "D. When the program ends"], answer: 1, explanation: "ක්‍රියා පටිපාටි අගයන් ලබා නොදෙයි. (Procedures do not return values.)" },
+        { id: 97, sinhala: "යන්ත්‍ර භාෂාව ලියනු ලබන්නේ:", english: "Machine language is written in:", options: ["A. ඉංග්‍රීසියෙන්", "B. ද්විමය", "C. සංකේත", "D. SQL"], english_options: ["A. In English", "B. Binary", "C. Symbols", "D. SQL"], answer: 1, explanation: "0s සහ 1s භාවිතා වේ. (Uses 0s and 1s.)" },
+        { id: 98, sinhala: "Assembly භාෂාව භාවිතා කරන්නේ:", english: "Assembly language uses:", options: ["A. ද්විමය", "B. ස්මෘති උපක්‍රම", "C. ඉංග්‍රීසි ඡේද", "D. රූප සටහන්"], english_options: ["A. Binary", "B. Mnemonic codes", "C. English phrases", "D. Diagrams"], answer: 1, explanation: "ස්මෘති උපක්‍රම, MOV, ADD, SUB වැනි. (Mnemonic codes, like MOV, ADD, SUB.)" },
+        { id: 99, sinhala: "Compiler යනු:", english: "A Compiler:", options: ["A. පේළියෙන් පේළිය පරිවර්තනය කරයි", "B. සම්පූර්ණ ක්‍රමලේඛය පරිවර්තනය කරයි", "C. පරිවර්තනය නොකරයි", "D. සැමවිටම මන්දගාමී"], english_options: ["A. Translates line by line", "B. Translates the entire program", "C. Does not translate", "D. Always slow"], answer: 1, explanation: "කම්පයිලරය ක්‍රියාත්මක කිරීමට පෙර සම්පූර්ණ ක්‍රමලේඛය පරිවර්තනය කරයි. (Compiler translates the entire program before execution.)" },
+        { id: 100, sinhala: "Interpreter ක්‍රියාත්මක වීම නතර කරන්නේ:", english: "An Interpreter stops executing:", options: ["A. අවසානයේදී පමණක්", "B. ලූප සඳහා පමණක්", "C. දෝෂ හමු වූ විට", "D. කම්පයිල් කිරීමෙන් පසු"], english_options: ["A. Only at the end", "B. Only for loops", "C. When an error is found", "D. After compiling"], answer: 2, explanation: "ව්‍යාකරණ දෝෂයක් මුලින්ම හමු වූ විට අර්ථ නිරූපකය නතර වේ. (Interpreter stops when the first syntax error is found.)" },
+    ];
+
+
+    // --- Structured Questions Data (30 Questions) ---
+    const sq_questions = [
+        // Section 1: ගැටලුවක් විශ්ලේෂණය කිරීම
+        { id: 'SQ1a', sinhala: "ගැටලුවක් විශ්ලේෂණය කිරීමේදී ආදාන (Input) යන්නෙන් අදහස් කරන්නේ කුමක්ද?", english: "What is meant by Input when analyzing a problem?", guidance: "ගැටලුවක් විසඳීම සඳහා අවශ්‍ය වන දත්ත හෝ අමුද්‍රව්‍යයන් ආදාන (Input) ලෙස හැඳින්වේ. (The data or raw materials required to solve a problem is called Input.)" },
+        { id: 'SQ1b', sinhala: "නිමැවුම (Output) යන්නෙන් අදහස් කරන්නේ කුමක්ද?", english: "What is meant by Output?", guidance: "ආදාන (Input) සැකසීමෙන් පසු අපේක්ෂා කරන අවසන් ප්‍රතිඵලය හෝ නිෂ්පාදනය නිමැවුම (Output) ලෙස හැඳින්වේ. (The final result or product expected after processing the Input is called Output.)" },
+        { id: 'SQ1c', sinhala: "ක්‍රියාවලිය (Process) යන්නෙන් අදහස් කරන්නේ කුමක්ද?", english: "What is meant by Process?", guidance: "අවශ්‍ය නිමැවුම ලබා ගැනීම සඳහා ආදානයට සිදු කරනු ලබන පියවර මාලාව හෝ ගණනය කිරීම් ක්‍රියාවලිය (Process) ලෙස හැඳින්වේ. (The series of steps or calculations performed on the input to obtain the desired output is called the Process.)" },
+        { id: 'SQ1d', sinhala: "ගැටලුවක් විශ්ලේෂණය කිරීමේදී IPOS චක්‍රයේ වැදගත්කම පැහැදිලි කරන්න.", english: "Explain the importance of the IPOS cycle in problem analysis.", guidance: "IPOS (Input, Process, Output, Storage) චක්‍රය මඟින් ගැටලුවක් නිවැරදිව තේරුම් ගැනීමට සහ විසඳුම සැලසුම් කිරීමට අවශ්‍ය අංග නිශ්චිතව හඳුනා ගැනීමට උපකාරී වේ. (The IPOS cycle helps to precisely identify the necessary components to correctly understand a problem and plan the solution.)" },
+        { id: 'SQ1e', sinhala: "සංකීර්ණ ගැටලු කොටස්වලට බෙදීමේ වැදගත්කම සඳහන් කරන්න.", english: "State the importance of breaking down complex problems into sub-problems.", guidance: "සංකීර්ණ ගැටලුවක් කුඩා කොටස්වලට බෙදීමෙන් එක් එක් කොටස වෙන වෙනම විසඳීමට පහසු වන අතර, දෝෂ හඳුනාගැනීම සහ කළමනාකරණය කිරීම පහසු වේ. (Breaking a complex problem into smaller parts makes it easier to solve each part individually, and simplifies error detection and management.)" },
+        
+        { id: 'SQ5a', sinhala: "“විසඳුම් අවකාශය” (Solution space) යන්නෙන් අදහස් කරන්නේ කුමක්ද?", english: "What is meant by “Solution space”?", guidance: "ගැටලුවකට ලබා දිය හැකි සියලුම වලංගු සහ වලංගු නොවන විසඳුම් ඇතුළත් වන සමස්ත පරාසය විසඳුම් අවකාශය ලෙස හැඳින්වේ. (The entire range of all possible valid and invalid solutions to a problem is called the Solution space.)" },
+        { id: 'SQ5b', sinhala: "විසඳුම් දෙකක් ඇති ගැටලුවක උදාහරණයක් ලබා දෙන්න.", english: "Give an example of a problem with two solutions.", guidance: "උදාහරණය: 'ප්‍රාදේශීය නගරයකට යාමට ඇති මාර්ගය සොයා ගැනීම'. විසඳුම්: 1. කෙටිම මාර්ගය, 2. වේගවත්ම මාර්ගය. (Example: 'Finding the route to a provincial town'. Solutions: 1. Shortest route, 2. Fastest route.)" },
+        { id: 'SQ5c', sinhala: "සංඛ්‍යා දෙකක් සංසන්දනය කිරීම විවිධ ක්‍රමවලින් කළ හැකි ආකාරය පැහැදිලි කරන්න.", english: "Explain how comparing two numbers can be done in different ways.", guidance: "ක්‍රම දෙකක්: 1. සෘජු සංසන්දනය: `IF A > B THEN` භාවිතා කිරීම. 2. අඩු කිරීමේ ක්‍රමය: `C = A - B` ගණනය කර, `IF C > 0 THEN` භාවිතයෙන් ලකුණ පරීක්ෂා කිරීම. (Two methods: 1. Direct comparison: Using `IF A > B THEN`. 2. Subtraction method: Calculate `C = A - B` and check the sign using `IF C > 0 THEN`.)" },
+        { id: 'SQ5d', sinhala: "ඇල්ගොරිතමයකින් අවශ්‍ය නොවන පියවර ඉවත් කළ යුත්තේ මන්ද?", english: "Why should unnecessary steps be removed from an algorithm (ඇල්ගොරිතමයකින්)?", guidance: "අවශ්‍ය නොවන පියවර ඉවත් කිරීමෙන් ඇල්ගොරිතමයේ කාර්යක්ෂමතාව (Efficiency) සහ වේගය වැඩි වන අතර, එය ක්‍රියාත්මක කිරීමට අවශ්‍ය සම්පත් ප්‍රමාණය අඩු වේ. (Removing unnecessary steps increases the algorithm's efficiency and speed, and reduces the resources required to execute it.)" },
+        { id: 'SQ5e', sinhala: "කෙටි ඇල්ගොරිතමයක් සැමවිටම හොඳම නොවිය හැකි වන්නේ මන්ද?", english: "Why might a short algorithm (ඇල්ගොරිතමයක්) not always be the best?", guidance: "කෙටි වුවත්, ඇල්ගොරිතමයක් කියවීමට අපහසු නම් (Low readability) හෝ එය ඉතා සංකීර්ණ ගණනය කිරීම් භාවිතා කරන්නේ නම් (High complexity), එය හොඳම විසඳුම ලෙස නොසැලකේ. (If the algorithm, despite being short, is difficult to read or uses highly complex calculations, it is not considered the best solution.)" },
+
+        // Section 2: ඇල්ගොරිතම් සහ පාලන ව්‍යුහ
+        { id: 'SQ6a', sinhala: "අනුක්‍රම ව්‍යුහය (Sequence structure) අර්ථ දක්වන්න.", english: "Define the Sequence structure.", guidance: "අනුක්‍රම ව්‍යුහය යනු ඇල්ගොරිතමයක පියවර දැඩි අනුපිළිවෙලකින් එකින් එක අනුගමනය කරමින් ක්‍රියාත්මක වන පාලන ව්‍යුහයයි. (The Sequence structure is the control structure in an algorithm where steps are executed one after the other in a strict order.)" },
+        { id: 'SQ6b', sinhala: "ජීවිතයේ දිනපතා අනුක්‍රමයේ උදාහරණයක් දෙන්න.", english: "Give a daily life example of a sequence.", guidance: "උදාහරණ: උදෑසන තේ කෝප්පයක් සාදා ගැනීම හෝ දුරකථනයකට අයකිරීම. (Examples: Making a cup of tea in the morning or Charging a phone.)" },
+        { id: 'SQ6c', sinhala: "තෝරාගැනීමේ ව්‍යුහය (Selection structure) අර්ථ දක්වන්න.", english: "Define the Selection structure.", guidance: "තෝරාගැනීමේ ව්‍යුහය යනු ලබා දී ඇති කොන්දේසියක් මත පදනම්ව මාර්ග දෙකකින් හෝ වැඩි ගණනකින් එකක් තෝරා ගැනීමට භාවිතා කරන පාලන ව්‍යුහයයි. (The Selection structure is the control structure used to choose one of two or more paths based on a given condition.)" },
+        { id: 'SQ6d', sinhala: "තෝරාගැනීමේ ජීවන උදාහරණයක් ලියන්න.", english: "Write a real-life example of selection.", guidance: "උදාහරණ: 'වැස්ස නම්, කුඩයක් රැගෙන යන්න, නැතිනම් යන්න එපා'. (Example: 'If it is raining, take an umbrella, otherwise don't go.')" },
+        { id: 'SQ6e', sinhala: "තෝරාගැනීමකින් තොරව ඇතැම් ගැටලු විසඳිය නොහැකි වන්නේ මන්දැයි සඳහන් කරන්න.", english: "State why some problems cannot be solved without selection.", guidance: "සමහර ගැටලුවලට විවිධ තත්වයන් සඳහා විවිධ ක්‍රියාමාර්ග අවශ්‍ය වේ. තෝරාගැනීමකින් තොරව, ඇල්ගොරිතමයට කොන්දේසි මත පදනම්ව තීරණ ගැනීමට නොහැකි වේ. (Some problems require different actions for different situations. Without selection, the algorithm cannot make decisions based on conditions.)" },
+
+        { id: 'SQ7a', sinhala: "පුනරාවර්තනය (Repetition) අර්ථ දක්වන්න.", english: "Define Repetition.", guidance: "පුනරාවර්තනය යනු ලබා දී ඇති කොන්දේසියක් සත්‍ය වන තාක් කල්, එකම පියවර මාලාවක් නැවත නැවතත් ක්‍රියාත්මක කිරීමයි. (Repetition is the execution of the same series of steps over and over again, as long as a given condition remains true.)" },
+        { id: 'SQ7b', sinhala: "පුනරාවර්තනය අවශ්‍ය වන සුදුසු උදාහරණයක් දෙන්න.", english: "Give a suitable example that requires repetition.", guidance: "උදාහරණය: 'සිසුන් 50 දෙනෙකුගේ ලකුණු එකතු කර සාමාන්‍යය සොයා ගැනීම' හෝ 'මුරපදයක් නිවැරදි වන තෙක් නැවත නැවත ඇතුළත් කිරීම'. (Example: 'Calculating the average by summing the marks of 50 students' or 'Entering a password repeatedly until it is correct.')" },
+
+        { id: 'SQ10a', sinhala: "සංඛ්‍යා දෙකකින් විශාලතම සංඛ්‍යාව සොයා ගැනීමට ඇල්ගොරිතමයක් ලියන්න.", english: "Write an algorithm (ඇල්ගොරිතමයක්) to find the largest of two numbers.", guidance: "1. ආරම්භ කරන්න. 2. සංඛ්‍යා දෙක (A, B) කියවන්න. 3. IF A > B නම්, විශාලතම සංඛ්‍යාව A ලෙස සලකන්න. 4. එසේ නොවේ නම්, විශාලතම සංඛ්‍යාව B ලෙස සලකන්න. 5. විශාලතම සංඛ්‍යාව පෙන්වන්න. 6. නතර කරන්න." },
+        { id: 'SQ10b', sinhala: "ඔබේ ඇල්ගොරිතමයේ ආදාන හඳුන්වන්න.", english: "Identify the inputs in your algorithm (ඇල්ගොරිතමයේ).", guidance: "ආදාන: A, B (සංසන්දනය කිරීමට අවශ්‍ය සංඛ්‍යා දෙක) (Inputs: A, B - The two numbers to be compared.)" },
+        { id: 'SQ10c', sinhala: "ප්‍රතිදානය හඳුන්වන්න.", english: "Identify the output.", guidance: "ප්‍රතිදානය: විශාලතම සංඛ්‍යාව (Largest Number) (Output: The Largest Number.)" },
+        { id: 'SQ10d', sinhala: "තෝරාගැනීම භාවිතා කර ඇත්දැයි සඳහන් කරන්න; යුක්ති සහගත කරන්න.", english: "State if selection is used; justify it.", guidance: "ඔව්, තෝරාගැනීම භාවිතා කර ඇත. IF ප්‍රකාශය මඟින් කොන්දේසියක් (A > B) මත පදනම්ව මාර්ග දෙකකින් තෝරා ගැනීමට අවස්ථාව ලබා දෙන ලදී. (Yes, selection is used. The IF statement provided the ability to choose between two paths based on a condition.)" },
+        { id: 'SQ10e', sinhala: "එම ගැටලුව සඳහා විකල්ප ඇල්ගොරිතමයක් දෙන්න.", english: "Give an alternative algorithm (ඇල්ගොරිතමයක්) for the same problem.", guidance: "1. ආරම්භ කරන්න. 2. සංඛ්‍යා දෙක (A, B) කියවන්න. 3. C = A - B ගණනය කරන්න. 4. IF C > 0 නම්, A පෙන්වන්න. 5. එසේ නොවේ නම්, B පෙන්වන්න. 6. නතර කරන්න. (Uses the subtraction method.)" },
+
+        // Section 3: ගැලීම් සටහන් (Flowcharts)
+        { id: 'SQ11a', sinhala: "ගැලීම් සටහන (Flowchart) අර්ථ දක්වන්න.", english: "Define Flowchart (ගැලීම් සටහන).", guidance: "ගැලීම් සටහන යනු ඇල්ගොරිතමයක පියවර, විවිධ ජ්‍යාමිතික සංකේත සහ ඊතල (ප්‍රවාහ රේඛා) භාවිතයෙන් දෘශ්‍යමාන ලෙස නිරූපණය කිරීමයි. (A Flowchart (ගැලීම් සටහන) is the visual representation of the steps of an algorithm using various geometric symbols and arrows (flow lines).)" },
+        { id: 'SQ11b', sinhala: "ගැලීම් සටහන් භාවිතා කිරීමේ වාසි දෙකක් සඳහන් කරන්න.", english: "State two advantages of using Flowcharts (ගැලීම් සටහන්).", guidance: "1. ගැටලුවේ තර්කය පහසුවෙන් තේරුම් ගත හැකිය (Easily understandable logic). 2. ක්‍රමලේඛ ලිවීමට පෙර දෝෂ හඳුනා ගැනීමට උපකාරී වේ (Helps identify errors before coding)." },
+        { id: 'SQ11c', sinhala: "තීරණය සඳහා සංකේතය අඳින්න (නම සඳහන් කරන්න).", english: "Draw the symbol for decision (state the name).", guidance: "සංකේතය: දියමන්තිය (Diamond). (The Diamond symbol represents a decision/choice based on a condition.)" },
+        { id: 'SQ11d', sinhala: "සම්බන්ධකවල (Connectors) කාර්යය විස්තර කරන්න.", english: "Describe the function of Connectors.", guidance: "සම්බන්ධක (කුඩා කව) ගැලීම් සටහනක වෙනම කොටස් හෝ පිටු දෙකක ඇති කොටස් එකිනෙකට සම්බන්ධ කිරීමට භාවිතා කරයි. (Connectors (small circles) are used to link separate parts of a flowchart or parts on two different pages.)" },
+        { id: 'SQ11e', sinhala: "ගැලීම් සටහන් වල ඊතල වැදගත් වන්නේ මන්දැයි පැහැදිලි කරන්න.", english: "Explain why arrows are important in Flowcharts (ගැලීම් සටහන්).", guidance: "ඊතල මඟින් ගැලීම් සටහනේ පාලන ප්‍රවාහයේ දිශාව (Flow of control) පෙන්වා දෙයි, එනම් පියවර ක්‍රියාත්මක විය යුතු අනුපිළිවෙල පෙන්වයි. (Arrows indicate the direction of the flow of control in the flowchart, showing the order in which steps must be executed.)" },
+        
+        { id: 'SQ12a', sinhala: "සඳහා සංකේත අඳින්න: ආරම්භ/නතර, ක්‍රියාවලිය, I/O (ආදාන/ප්‍රතිදාන).", english: "Draw the symbols for: Start/End, Process, I/O (Input/Output).", guidance: "ආරම්භ/නතර: තැටිය (Terminator). ක්‍රියාවලිය: සෘජුකෝණාස්‍රය (Rectangle). I/O (ආදාන/ප්‍රතිදාන): සමාන්තර චලිතය (Parallelogram). (These symbols visually represent the flow.)" },
+        { id: 'SQ12b', sinhala: "ක්‍රියාවලි සංකේතය පැහැදිලි කරන්න.", english: "Explain the Process symbol.", guidance: "ක්‍රියාවලි සංකේතය (සෘජුකෝණාස්‍රය) යනු ගණනය කිරීම්, පැවරුම් හෝ දත්ත පරිවර්තනය වන පියවර නිරූපණය කිරීමට භාවිතා කරයි. (The Process symbol (rectangle) is used to represent steps where calculations, assignments, or data transformations occur.)" },
+        { id: 'SQ12c', sinhala: "තීරණ සංකේතය භාවිතා කරන විට හඳුන්වන්න.", english: "Identify when the decision symbol is used.", guidance: "යම් කොන්දේසියක් (Condition) පරීක්ෂා කර සත්‍ය (True) හෝ අසත්‍ය (False) මත පදනම්ව වැඩසටහන් ප්‍රවාහය විවිධ දිශාවලට බෙදිය යුතු විට තීරණ සංකේතය භාවිතා වේ. (The decision symbol is used when a condition must be checked and the program flow needs to split into different directions based on True or False.)" },
+        { id: 'SQ12d', sinhala: "ඊතල ඉවත් කරන්නේ නම් කුමක් සිදුවේද?", english: "What happens if the arrows are removed?", guidance: "ඊතල ඉවත් කළහොත්, පියවරයන් ක්‍රියාත්මක විය යුතු අනුපිළිවෙල අවිනිශ්චිත වන අතර, ගැලීම් සටහනේ තර්කය අර්ථ විරහිත වේ. (If the arrows are removed, the order in which the steps must be executed becomes undefined, and the logic of the flowchart becomes meaningless.)" },
+        
+        { id: 'SQ15a', sinhala: "“සංඛ්‍යා දෙකකින් කුඩාම සොයා ගන්න” සඳහා ගැලීම් සටහනක් අඳින්න.", english: "Draw a flowchart (ගැලීම් සටහනක්) for “Find the smallest of two numbers”.", guidance: "පියවර: Start (Terminator) -> Read A, B (I/O) -> A < B ද? (Decision) -> ඔව් නම්: Print A (I/O) -> නැත නම්: Print B (I/O) -> End (Terminator). (The logic is a sequence, followed by a selection (decision), and finally the end.)" },
+        { id: 'SQ15b', sinhala: "ඊතල පැහැදිලිව ලේබල් කරන්න.", english: "Label the arrows clearly.", guidance: "තීරණ සංකේතයෙන් පිටතට යන ඊතල 'ඔව්/සත්‍ය' (Yes/True) හෝ 'නැත/අසත්‍ය' (No/False) ලෙස ලේබල් කළ යුතුය." },
+        { id: 'SQ15c', sinhala: "සමාන සංඛ්‍යා සඳහා ප්‍රතිදානයක් එක් කරන්න.", english: "Add an output for equal numbers.", guidance: "A = B නම්, 'සංඛ්‍යා සමාන වේ' (Numbers are equal) යනුවෙන් අමතර ප්‍රතිදානයක් එක් කළ හැක. (This requires an additional decision or a modification to the primary IF-ELSE logic, such as using `IF A > B THEN... ELSE IF A < B THEN... ELSE...`.)" },
+        { id: 'SQ15d', sinhala: "තෝරාගැනීමේ පියවර හඳුන්වන්න.", english: "Identify the selection step.", guidance: "තෝරාගැනීමේ පියවර: A < B ද? (Is A < B?). (මෙය දියමන්තිය සංකේතයෙන් නිරූපණය වේ.)" },
+        { id: 'SQ15e', sinhala: "මෙය ව්‍යාජ කේතය (Pseudocode) බවට පරිවර්තනය කළ හැකි ආකාරය විස්තර කරන්න.", english: "Describe how this can be converted to Pseudocode (ව්‍යාජ කේතය).", guidance: "ගැලීම් සටහනේ ඇති එක් එක් සංකේතය ව්‍යාජ කේතය යතුරු වචනවලට (BEGIN, READ, IF...THEN...ELSE, DISPLAY, END) සිතියම්ගත කිරීමෙන් එය පරිවර්තනය කළ හැකිය. (It can be converted by mapping the shapes of the flowchart to Pseudocode keywords (IF, WHILE, READ, DISPLAY).)" },
+
+        // Section 4: ව්‍යාජ කේතය (Pseudocode)
+        { id: 'SQ16a', sinhala: "ව්‍යාජ කේතය (Pseudocode) අර්ථ දක්වන්න.", english: "Define Pseudocode (ව්‍යාජ කේතය).", guidance: "ව්‍යාජ කේතය යනු කිසිදු නිශ්චිත ක්‍රමලේඛන භාෂාවක වාක්‍ය රීති නොසලකා, ඇල්ගොරිතමයක පියවර සරල භාෂාවකින් විස්තර කිරීමට භාවිතා කරන විධිමත් නොවන, ඉංග්‍රීසි වැනි නිරූපණයකි. (A non-formal, English-like representation used to describe the steps of an algorithm in simple language, disregarding the syntax rules of any specific programming language.)" },
+        { id: 'SQ16b', sinhala: "ව්‍යාජ කේතය හි වාසි දෙකක් සඳහන් කරන්න.", english: "State two advantages of Pseudocode (ව්‍යාජ කේතය).", guidance: "1. එය ක්‍රමලේඛන භාෂාවකින් ස්වාධීන බැවින් තේරුම් ගැනීමට පහසුය. 2. ගැලීම් සටහන්වලට වඩා සංයුක්ත වන අතර, කේතය ලිවීමට පෙර සැලසුම් කිරීමේදී ප්‍රයෝජනවත් වේ. (1. Easy to understand as it is independent of programming language. 2. More compact than flowcharts and useful in planning before writing code.)" },
+        { id: 'SQ16c', sinhala: "සංඛ්‍යාවක් ආදානය කිරීමට ව්‍යාජ කේතය ලියන්න.", english: "Write Pseudocode (ව්‍යාජ කේතය) to input a number.", guidance: "BEGIN\n   READ Number\nEND" },
+        { id: 'SQ16d', sinhala: "සංඛ්‍යාව ධනාත්මක දැයි පරීක්ෂා කිරීමට ව්‍යාජ කේතය ලියන්න.", english: "Write Pseudocode (ව්‍යාජ කේතය) to check if a number is positive.", guidance: "IF Number > 0 THEN\n   DISPLAY \"Positive\"\nELSE\n   DISPLAY \"Not Positive\"\nENDIF" },
+        
+        { id: 'SQ17a', sinhala: "සංඛ්‍යා පහක සාමාන්‍යය සඳහා ව්‍යාජ කේතය ලියන්න.", english: "Write Pseudocode (ව්‍යාජ කේතය) for the average of five numbers.", guidance: "BEGIN\n   SET Total = 0\n   FOR I = 1 TO 5 DO\n      READ Number\n      Total = Total + Number\n   ENDFOR\n   SET Average = Total / 5\n   DISPLAY Average\nEND" },
+        
+        { id: 'SQ18a', sinhala: "දී ඇති ගැලීම් සටහනක් ව්‍යාජ කේතය බවට පරිවර්තනය කරන්න.", english: "Convert a given flowchart (ගැලීම් සටහනක්) to Pseudocode (ව්‍යාජ කේතය).", guidance: "පරිවර්තනය කිරීමේදී, ගැලීම් සටහනේ හැඩතල ව්‍යාජ කේතය යතුරු වචනවලට (IF, WHILE, READ, DISPLAY) සිතියම්ගත කරන්න. (When converting, map the shapes of the flowchart to Pseudocode keywords (IF, WHILE, READ, DISPLAY).)" },
+        { id: 'SQ18d', sinhala: "ව්‍යාජ කේතය වලට වැඩි දියුණු කිරීමක් සඳහන් කරන්න.", english: "Mention an improvement to Pseudocode (ව්‍යාජ කේතය).", guidance: "විචල්‍ය නම් (Variable names) වඩාත් පැහැදිලි වන පරිදි භාවිත කිරීම හෝ දත්ත වර්ග (Data types) සඳහන් කිරීම. (Using clearer variable names or mentioning data types.)" },
+
+        { id: 'SQ20a', sinhala: "ඉරට්ටේ/ඔත්තේ හඳුනාගැනීම සඳහා ව්‍යාජ කේතය ලියන්න.", english: "Write Pseudocode (ව්‍යාජ කේතය) for Even/Odd identification.", guidance: "READ Number\nIF Number MOD 2 = 0 THEN\n   DISPLAY \"Even\"\nELSE\n   DISPLAY \"Odd\"\nENDIF" },
+        { id: 'SQ20b', sinhala: "භාවිතා කරන කාරක හඳුන්වන්න.", english: "Identify the operator (කාරක) used.", guidance: "භාවිතා කරන කාරකය: MOD (මොඩියුලෝ). (The operator used: MOD (Modulo).)" },
+        
+        // Section 5: පැස්කල් ක්‍රමලේඛන මූලික කරුණු (Pascal Programming Fundamentals)
+        { id: 'SQ22a', sinhala: "හඳුන්වන (Identifiers) අර්ථ දක්වන්න.", english: "Define Identifiers (හඳුන්වන).", guidance: "හඳුන්වන යනු ක්‍රමලේඛයක් තුළ විචල්‍ය, නියත, ශ්‍රිත සහ වෙනත් ඒකක හඳුනාගැනීමට භාවිතා කරන නම් ය. (An Identifier is a name used to identify variables, constants, functions, and other entities within a program.)" },
+        { id: 'SQ22b', sinhala: "හඳුන්වන සඳහා නීති 2 ක් සඳහන් කරන්න.", english: "State 2 rules for Identifiers (හඳුන්වන).", guidance: "1. අක්ෂරයකින් (Letter) ආරම්භ විය යුතුය. \n2. හිස්තැන් (Spaces) හෝ විශේෂ අක්ෂර (@, %, #) අඩංගු නොවිය යුතුය. (යටි ඉර (\_) අවසර ඇත.) (1. Must start with a letter. 2. Cannot contain spaces or special characters (@, %, #). (Underscore is allowed.))" },
+        { id: 'SQ22e', sinhala: "අර්ථවත් හඳුන්වන වල වැදගත්කම පැහැදිලි කරන්න.", english: "Explain the importance of meaningful Identifiers (හඳුන්වන).", guidance: "අර්ථවත් හඳුන්වන (උදා: `Total_Marks`) භාවිතා කිරීමෙන් කේතයේ කියවීමේ හැකියාව (Readability) වැඩි දියුණු වන අතර, අනෙකුත් ක්‍රමලේඛකයන්ට කේතයේ අරමුණ පහසුවෙන් තේරුම් ගත හැකිය. (Using meaningful Identifiers improves the readability of the code, making it easier for other programmers to understand the purpose of the code.)" },
+        
+        { id: 'SQ23a', sinhala: "ඇවිරුණු පද (Reserved words) අර්ථ දක්වන්න.", english: "Define Reserved words (ඇවිරුණු පද).", guidance: "ඇවිරුණු පද යනු පැස්කල් (හෝ වෙනත් ක්‍රමලේඛන) භාෂාවේ දැනටමත් විශේෂ අර්ථයක් සඳහා වෙන් කර ඇති වචන වේ (උදා: `BEGIN`, `IF`, `WHILE`). ඒවා හඳුන්වන ලෙස භාවිතා කළ නොහැක. (Reserved words are words that are already set aside for a special meaning in Pascal (or other programming) language. They cannot be used as Identifiers.)" },
+        { id: 'SQ23d', sinhala: "ඇවිරුණු පද කම්පයිලරයට උපකාර කරන්නේ කෙසේද?", english: "How do Reserved words (ඇවිරුණු පද) help the compiler?", guidance: "ඇවිරුණු පද මඟින් කම්පයිලරයට ක්‍රමලේඛ ව්‍යුහය (Control Structures, Data Types, etc.) නිවැරදිව හඳුනා ගැනීමට හැකි වන අතර, ක්‍රමලේඛයේ කොටස් අර්ථ දැක්වීම වේගවත් කරයි. (Reserved words enable the compiler to correctly identify the program structure (Control Structures, Data Types, etc.), speeding up the interpretation of program segments.)" },
+
+        // New Structured Equations (5 Similar Questions)
+        { id: 'SQ25a', sinhala: "පැස්කල් ප්‍රකාශනය `(10 * 3) MOD 4` හි ප්‍රතිඵලය කුමක්දැයි ගණනය කරන්න.", english: "Calculate the result of the Pascal expression `(10 * 3) MOD 4`.", guidance: "ගණනය: `10 * 3` යනු `30` කි. `30 MOD 4` (30 න් 4 න් බෙදීමේ ඉතිරිය) යනු `2` කි. (Calculation: `10 * 3` is `30`. `30 MOD 4` (remainder of 30 divided by 4) is 2.)" },
+        { id: 'SQ25b', sinhala: "පැස්කල් ප්‍රකාශනය `21 DIV 5 + 3` හි ප්‍රතිඵලය කුමක්දැයි ගණනය කරන්න.", english: "Calculate the result of the Pascal expression `21 DIV 5 + 3`.", guidance: "ගණනය: `21 DIV 5` (පූර්ණ සංඛ්‍යා බෙදීම) යනු `4` කි. `4 + 3` යනු `7` කි. (Calculation: `21 DIV 5` (integer division) is `4`. `4 + 3` is 7.)" },
+        { id: 'SQ25c', sinhala: "පහත ව්‍යාජ කේතය ක්‍රියාත්මක කිරීමෙන් පසු `Total` හි අවසන් අගය කුමක්ද? \n`Total := 0; \nFOR I := 1 TO 3 DO \n  Total := Total + I * 2; \nENDFOR`", english: "What is the final value of `Total` after executing the following Pseudocode? \n`Total := 0; \nFOR I := 1 TO 3 DO \n  Total := Total + I * 2; \nENDFOR`", guidance: "පියවර: \n- I = 1: Total = 0 + 1 * 2 = 2 \n- I = 2: Total = 2 + 2 * 2 = 6 \n- I = 3: Total = 6 + 3 * 2 = 12 \nඅවසන් අගය: 12 (Final Value: 12)" },
+        { id: 'SQ25d', sinhala: "පහත ව්‍යාජ කේතය ක්‍රියාත්මක කිරීමෙන් පසු `Count` හි අවසන් අගය කුමක්ද? \n`Count := 0; \nN := 10; \nWHILE N > 0 DO \n  N := N - 3; \n  Count := Count + 1; \nENDWHILE`", english: "What is the final value of `Count` after executing the following Pseudocode? \n`Count := 0; \nN := 10; \nWHILE N > 0 DO \n  N := N - 3; \n  Count := Count + 1; \nENDWHILE`", guidance: "පියවර: \n- N=10 (සත්‍ය) -> N=7, Count=1 \n- N=7 (සත්‍ය) -> N=4, Count=2 \n- N=4 (සත්‍ය) -> N=1, Count=3 \n- N=1 (සත්‍ය) -> N=-2, Count=4 \n- N=-2 (අසත්‍ය). \nඅවසන් අගය: 4 (Final Value: 4)" },
+        { id: 'SQ25e', sinhala: "පැස්කල් හි `var Temp : integer;` සහ `const PI = 3.14;` අතර ඇති මූලික වෙනස පැහැදිලි කරන්න.", english: "Explain the fundamental difference between `var Temp : integer;` and `const PI = 3.14;` in Pascal.", guidance: "`var Temp : integer;` මඟින් `Temp` යනු ක්‍රමලේඛය ක්‍රියාත්මක වන අතරතුර එහි අගය වෙනස් කළ හැකි විචල්‍යයක් බව ප්‍රකාශ කරයි. \n`const PI = 3.14;` මඟින් `PI` යනු ක්‍රමලේඛය ක්‍රියාත්මක වන අතරතුර එහි අගය කිසිවිටෙකත් වෙනස් කළ නොහැකි නියතයක් බව ප්‍රකාශ කරයි. (The `var` declaration creates a variable whose value can be changed during program execution, while `const` creates a constant whose value can never be changed.)" }
+    ];
+
+    // --- Core Logic ---
+    let isEnglish = false; // Initial state is Sinhala with English hidden
+
+    function updateLanguageVisibility(button) {
+        // 1. Toggle visibility of all UI elements
+        const sinhalaUI = document.querySelectorAll('.sinhala-ui');
+        const englishUI = document.querySelectorAll('.english-ui');
+        
+        sinhalaUI.forEach(el => el.style.display = isEnglish ? 'none' : 'inline');
+        englishUI.forEach(el => el.style.display = isEnglish ? 'inline' : 'none');
+
+        // 2. Update toggle button text
+        if (button) {
+            button.textContent = isEnglish 
+                ? `${button.dataset.englishShow} (${button.dataset.sinhalaShow})`
+                : `${button.dataset.sinhalaHide} (${button.dataset.englishHide})`;
+        }
+        
+        // 3. Update Name Input Placeholder
+        const nameInput = document.getElementById('studentName');
+        if (nameInput) {
+            nameInput.placeholder = isEnglish ? nameInput.dataset.englishPlaceholder : nameInput.dataset.sinhalaPlaceholder;
+        }
+
+        // 4. Update Control Button Text
+        document.querySelectorAll('.control-buttons button').forEach(btn => {
+            if (btn.dataset.sinhala) { 
+                btn.textContent = isEnglish ? btn.dataset.english : `${btn.dataset.sinhala} (${btn.dataset.english})`;
+            }
+        });
+
+        // 5. Update SQ Button text (must be done after rendering)
+        document.querySelectorAll('#sq-container .guidance-btn').forEach(btn => {
+            const guidanceIdMatch = btn.onclick.toString().match(/'(SQ\d+[a-z])'/);
+            if (guidanceIdMatch) {
+                const guidanceDiv = document.getElementById(`guidance-${guidanceIdMatch[1]}`);
+                const isGuidanceVisible = guidanceDiv && guidanceDiv.style.display === 'block';
+
+                if (isGuidanceVisible) {
+                    btn.textContent = isEnglish ? btn.dataset.englishHide : `${btn.dataset.sinhalaHide} (${btn.dataset.englishHide})`;
+                } else {
+                    btn.textContent = isEnglish ? btn.dataset.englishShow : `${btn.dataset.sinhalaShow} (${btn.dataset.englishShow})`;
+                }
+            }
+        });
+
+        // 6. Update the body language attribute
+        document.documentElement.lang = isEnglish ? 'en' : 'si-en';
+    }
+
+
+    function renderMCQs() {
+        const container = document.getElementById('mcq-container');
+        let mcqHtmlArray = [];
+
+        mcq_questions.forEach((q, index) => {
+            const optionsHtml = q.options.map((option, optIndex) => {
+                const englishOption = q.english_options[optIndex]; // Get English option
+                
+                return `
+                    <label>
+                        <input type="radio" name="q${q.id}" value="${optIndex}" onclick="checkMCQ(${q.id}, ${optIndex})">
+                        <span class="sinhala-ui">${option}</span>
+                        <span class="english-ui">${englishOption}</span>
+                    </label>
+                `;
+            }).join('');
+
+            mcqHtmlArray.push(`
+                <div class="mcq-question" id="mcq-${q.id}">
+                    <div class="mcq-text">
+                        ${index + 1}. 
+                        <span class="sinhala-ui">${q.sinhala}</span> 
+                        <span class="english-ui english-text">${q.english}</span>
+                    </div>
+                    <div class="mcq-options">${optionsHtml}</div>
+                    <div class="feedback" id="feedback-${q.id}" style="display:none;"></div>
+                </div>
+            `);
+        });
+        container.innerHTML = mcqHtmlArray.join(''); 
+        
+        // Ensure feedback content is updated if visible and language is toggled
+        mcq_questions.forEach(q => {
+            const feedbackDiv = document.getElementById(`feedback-${q.id}`);
+            if (feedbackDiv && feedbackDiv.style.display !== 'none') {
+                const selectedOption = document.querySelector(`input[name="q${q.id}"]:checked`);
+                if (selectedOption) {
+                    const selectedIndex = parseInt(selectedOption.value);
+                    updateFeedbackText(q.id, selectedIndex);
+                }
+            }
+        });
+    }
+
+    function updateFeedbackText(questionId, selectedIndex) {
+        const question = mcq_questions.find(q => q.id === questionId);
+        const feedbackDiv = document.getElementById(`feedback-${questionId}`);
+        if (!feedbackDiv) return;
+
+        // Get correct answer text in both languages
+        const correctOptionSinhala = question.options[question.answer];
+        const correctAnswerTextSinhala = correctOptionSinhala.split('.').slice(1).join('.').trim();
+        
+        const correctOptionEnglish = question.english_options[question.answer];
+        const correctAnswerTextEnglish = correctOptionEnglish.split('.').slice(1).join('.').trim(); // Use the English option for feedback
+        
+        const explanationSinhala = question.explanation.split('(')[0].trim();
+        const explanationEnglish = question.explanation.split('(')[1] ? question.explanation.split('(')[1].replace(')', '').trim() : "Explanation not fully translated in data.";
+
+        if (selectedIndex === question.answer) {
+            feedbackDiv.className = 'feedback correct';
+            feedbackDiv.innerHTML = isEnglish 
+                ? `✅ <strong>Correct!</strong><div class="explanation">${explanationEnglish}</div>`
+                : `✅ <strong>නිවැරදියි! (Correct!)</strong><div class="explanation">${explanationSinhala}</div>`;
+        } else {
+            feedbackDiv.className = 'feedback incorrect';
+            feedbackDiv.innerHTML = isEnglish
+                ? `❌ <strong>Incorrect!</strong> <br> Correct Answer: ${correctAnswerTextEnglish}<div class="explanation">${explanationEnglish}</div>`
+                : `❌ <strong>වැරදියි! (Incorrect!)</strong> <br> නිවැරදි පිළිතුර: ${correctAnswerTextSinhala}<div class="explanation">${explanationSinhala}</div>`;
+        }
+    }
+
+    // Function is made global for use in onclick
+    window.checkMCQ = function(questionId, selectedIndex) {
+        const options = document.getElementsByName(`q${questionId}`);
+        options.forEach(opt => opt.disabled = true); // Disable all options once an answer is selected
+        
+        // Call the general update function
+        updateFeedbackText(questionId, selectedIndex);
+        document.getElementById(`feedback-${questionId}`).style.display = 'block';
+    }
+
+    function renderSQs() {
+        const container = document.getElementById('sq-container');
+        let sqHtmlArray = [];
+
+        sq_questions.forEach((q, index) => {
+            let mainNum = parseInt(q.id.match(/(\d+)/)[0]);
+            let partLetter = q.id.slice(-1).toLowerCase();
+            let displayIndex = `${mainNum}${partLetter})`;
+            
+            sqHtmlArray.push(`
+                <div class="sq-question" id="sq-${q.id}">
+                    <div class="sq-text">
+                        ${displayIndex}. 
+                        <span class="sinhala-ui">${q.sinhala}</span> 
+                        <span class="english-ui english-text">${q.english}</span>
+                    </div>
+                    <textarea data-sinhala-placeholder="ඔබේ පිළිතුර මෙහි ටයිප් කරන්න" 
+                              data-english-placeholder="Type your answer here"
+                              placeholder="${isEnglish ? 'Type your answer here' : 'ඔබේ පිළිතුර මෙහි ටයිප් කරන්න'}"></textarea> 
+                    <button class="guidance-btn" onclick="toggleGuidance('${q.id}', this)"
+                            data-sinhala-show="මාර්ගෝපදේශය බලන්න"
+                            data-english-show="Reveal Guidance"
+                            data-sinhala-hide="මාර්ගෝපදේශය සඟවන්න"
+                            data-english-hide="Hide Guidance">
+                        </button>
+                    <div class="guidance-text" id="guidance-${q.id}">
+                        <p>
+                            <strong>
+                                <span class="sinhala-ui">ආදර්ශ මාර්ගෝපදේශය</span>
+                                <span class="english-ui">Model Guidance</span>:
+                            </strong>
+                        </p>
+                        <span class="sinhala-ui">${q.guidance.split('(')[0].trim()}</span>
+                        <span class="english-ui english-text">(${q.guidance.split('(')[1] ? q.guidance.split('(')[1].replace(')', '').trim() : q.guidance.trim()})</span>
+                    </div>
+                </div>
+            `);
+        });
+
+        container.innerHTML = sqHtmlArray.join(''); 
+        
+        // After rendering, ensure the correct language state is applied to the new elements
+        updateLanguageVisibility(null);
+    }
+
+    // Function is made global for use in onclick
+    window.toggleGuidance = function(questionId, button) {
+        const guidanceDiv = document.getElementById(`guidance-${questionId}`);
+        const isHidden = guidanceDiv.style.display === 'none' || guidanceDiv.style.display === '';
+
+        if (isHidden) {
+            guidanceDiv.style.display = 'block';
+            button.textContent = isEnglish ? button.dataset.englishHide : `${button.dataset.sinhalaHide} (${button.dataset.englishHide})`;
+        } else {
+            guidanceDiv.style.display = 'none';
+            button.textContent = isEnglish ? button.dataset.englishShow : `${button.dataset.sinhalaShow} (${button.dataset.englishShow})`;
+        }
+    }
+    
+    // Function to toggle the ENTIRE UI
+    window.toggleBilingualMode = function(button) {
+        // Toggle the global state
+        isEnglish = !isEnglish; 
+
+        // Rerender dynamic content to apply language changes to complex elements (like feedback)
+        renderMCQs();
+        renderSQs();
+        
+        // Apply final visibility
+        updateLanguageVisibility(button);
+    }
+
+
+    window.checkActivity = function() {
+        let correctCount = 0;
+        let totalMCQ = mcq_questions.length;
+        let name = document.getElementById('studentName').value.trim();
+        let nameDisplay = name ? (isEnglish ? `${name}` : `${name} ශිෂ්‍යයා`) : (isEnglish ? 'You' : 'ඔබ');
+
+        // 1. Calculate MCQ Score
+        mcq_questions.forEach(q => {
+            const options = document.getElementsByName(`q${q.id}`);
+            options.forEach(opt => {
+                if (opt.checked && parseInt(opt.value) === q.answer) {
+                    correctCount++;
+                }
+            });
+        });
+
+        // 2. Check SQ Completion (count answered textareas)
+        const sqTextareas = document.querySelectorAll('#sq-container textarea');
+        let answeredSQs = 0;
+        sqTextareas.forEach(ta => {
+            if (ta.value.trim().length > 0) {
+                answeredSQs++;
+            }
+        });
+
+        const totalSQs = sq_questions.length;
+        
+        let completionMessage;
+        if (isEnglish) {
+            completionMessage = answeredSQs > 0 
+                ? `You have answered ${answeredSQs} out of ${totalSQs} structured questions. ` 
+                : 'You have not provided answers for the structured questions. ';
+            
+            alert(`👋 ${nameDisplay}, Your Activity Summary:
+----------------------------------------
+SECTION I (MCQ): ${correctCount} correct answers out of ${totalMCQ}.
+SECTION II (SQ): ${completionMessage}
+----------------------------------------
+Check the guidance to verify your answers.`);
+
+        } else {
+            completionMessage = answeredSQs > 0 
+                ? `ඔබ ව්‍යුහගත ප්‍රශ්න ${totalSQs}න් ${answeredSQs}කට පිළිතුරු සපයා ඇත. ` 
+                : 'ඔබ ව්‍යුහගත ප්‍රශ්න සඳහා පිළිතුරු ලබා දී නැත. ';
+            
+            alert(`👋 ${nameDisplay} ට, ඔබේ ක්‍රියාකාරකම් සාරාංශය:
+----------------------------------------
+කොටස I (MCQ): නිවැරදි පිළිතුරු ${totalMCQ}න් ${correctCount}කි.
+කොටස II (SQ): ${completionMessage}
+----------------------------------------
+මාර්ගෝපදේශය බලා ඔබේ පිළිතුරු නිවැරදි දැයි පරීක්ෂා කර බලන්න.`);
+        }
+    }
+
+    window.resetActivity = function() {
+        const resetMessage = isEnglish 
+            ? "Are you sure you want to clear all answers and start over?" 
+            : "සියලු පිළිතුරු ඉවත් කර මුල සිට ආරම්භ කිරීමට ඔබ සැබවින්ම කැමතිද?";
+        
+        if (confirm(resetMessage)) {
+            window.location.reload(); 
+        }
+    }
+
+
+    // THIS IS THE CRITICAL EXECUTION CALL (Fix: No more sequential reveal)
+    document.addEventListener('DOMContentLoaded', () => {
+        // Render all questions synchronously
+        renderMCQs(); 
+        renderSQs();
+        
+        // Find the toggle button
+        const toggleButton = document.querySelector('.bilingual-btn');
+
+        // Initial setup: Default to Sinhala mode (isEnglish=false)
+        isEnglish = false; 
+        updateLanguageVisibility(toggleButton); // Apply default Sinhala view
+    });
+</script>
+
+</body>
+</html>
